@@ -4,6 +4,17 @@ This reference defines the shared `.seo-cache/` system used across codex-seo ski
 All cache files are optional performance optimizations. If a cache is missing,
 stale, corrupt, or unreadable, the skill proceeds with normal gathering.
 
+## Phase-2 Durable Contract Boundary
+
+The lightweight cache shapes below remain backward-compatible optimization
+formats. Durable, replayable analyzer inputs must use the JSON Schemas under
+`contracts/` and the normalizer in `scripts/evidence_contracts.py`.
+
+- Cache absence is never evidence that a metric equals zero.
+- Unavailable providers use evidence state `not_measured` with an explicit reason.
+- Findings reference normalized evidence IDs rather than relying on prose cache fields.
+- Phase-2 replay bundles may be regenerated from captures without network access.
+
 ## Core Rules
 
 - Cache location: `.seo-cache/`

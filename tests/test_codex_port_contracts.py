@@ -16,6 +16,7 @@ EXPECTED_SKILLS = {
     "seo-cluster",
     "seo-competitor-pages",
     "seo-content",
+    "seo-content-brief",
     "seo-dataforseo",
     "seo-drift",
     "seo-ecommerce",
@@ -32,6 +33,7 @@ EXPECTED_SKILLS = {
     "seo-performance",
     "seo-plan",
     "seo-programmatic",
+    "seo-refuter",
     "seo-schema",
     "seo-sitemap",
     "seo-sxo",
@@ -45,6 +47,7 @@ EXPECTED_AGENTS = {
     "seo-cluster",
     "seo-competitor-pages",
     "seo-content",
+    "seo-content-brief",
     "seo-dataforseo",
     "seo-drift",
     "seo-ecommerce",
@@ -60,6 +63,7 @@ EXPECTED_AGENTS = {
     "seo-performance",
     "seo-plan",
     "seo-programmatic",
+    "seo-refuter",
     "seo-schema",
     "seo-sitemap",
     "seo-sxo",
@@ -160,8 +164,12 @@ def test_packaged_license_links_point_to_codex_repo():
 def test_installers_exclude_generated_promotional_payloads():
     install_sh = (ROOT / "install.sh").read_text(encoding="utf-8")
     install_ps1 = (ROOT / "install.ps1").read_text(encoding="utf-8")
-    assert "screenshots" not in re.search(r"for dir_name in ([^;]+); do", install_sh).group(1)
-    assert '"screenshots"' not in re.search(r"foreach \(\$pathName in @\(([^)]+)\)\)", install_ps1).group(1)
+    manager = (ROOT / "scripts" / "install_manager.py").read_text(encoding="utf-8")
+    assert "install_manager.py" in install_sh
+    assert "install_manager.py" in install_ps1
+    supplemental = re.search(r"SUPPLEMENTAL_DIRS = \((.*?)\)", manager, re.DOTALL)
+    assert supplemental
+    assert "screenshots" not in supplemental.group(1)
 
 
 def test_windows_installer_json_parse_is_windows_powershell_compatible():
@@ -183,8 +191,10 @@ def test_unix_installer_uses_portable_temp_dir_helper():
 def test_installers_copy_requirement_group_files():
     install_sh = (ROOT / "install.sh").read_text(encoding="utf-8")
     install_ps1 = (ROOT / "install.ps1").read_text(encoding="utf-8")
-    assert "requirements*.txt" in install_sh
-    assert "requirements*.txt" in install_ps1
+    manager = (ROOT / "scripts" / "install_manager.py").read_text(encoding="utf-8")
+    assert "install_manager.py" in install_sh
+    assert "install_manager.py" in install_ps1
+    assert 'source.glob("requirements*.txt")' in manager
 
 
 def test_installers_use_bootstrap_json_output_file():

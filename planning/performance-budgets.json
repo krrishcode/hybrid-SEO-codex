@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "audit": {
+    "default_max_pages": 200,
+    "hard_max_pages": 500,
+    "default_timeout_seconds": 20,
+    "minimum_timeout_seconds": 5,
+    "maximum_timeout_seconds": 120
+  },
+  "sitemap": {
+    "default_check_limit": 100,
+    "hard_check_limit": 500
+  },
+  "unlighthouse": {
+    "default_max_routes": 200,
+    "hard_max_routes": 1000,
+    "default_timeout_seconds": 600,
+    "hard_timeout_seconds": 3600
+  },
+  "report": {
+    "default_max_findings": 100,
+    "hard_max_findings": 500
+  }
+}

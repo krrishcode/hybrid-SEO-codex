@@ -19,6 +19,15 @@ metadata:
 ---
 
 # E-commerce SEO Analysis
+
+## Phase-3 executable checks
+
+Use `scripts/schema_ecommerce_validate.py --json` for commerce markup,
+`scripts/ucp_check.py --json` for `/.well-known/ucp`, and
+`scripts/iptc_ai_label.py --json` for generative-AI image disclosure. Read
+`references/ucp-universal-commerce-protocol.md`; UCP is an emerging commerce
+interoperability signal, not a ranking factor or mandatory audit failure.
+Wrap saved results with `scripts/specialist_evidence.py`.
 ## Shared Data Cache
 
 **Step 0 -- Check shared data cache:**

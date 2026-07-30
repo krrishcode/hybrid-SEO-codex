@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "target": {"url": "https://missing.example.com/"},
+  "context": {
+    "business_type": "other",
+    "flags": {
+      "google_credentials": false,
+      "backlink_credentials": false,
+      "content_strategy": false,
+      "drift_baseline": false
+    }
+  },
+  "specialists": [
+    {
+      "schema_version": "1.0",
+      "specialist": "seo-performance",
+      "state": "not_measured",
+      "target": {"url": "https://missing.example.com/"},
+      "categories": ["performance"],
+      "evidence": [
+        {
+          "key": "provider-unavailable",
+          "evidence_type": "provider_status",
+          "state": "not_measured",
+          "source": {
+            "provider": "crux",
+            "method": "offline-control",
+            "reason": "No field dataset in the offline benchmark"
+          },
+          "target": {"url": "https://missing.example.com/"},
+          "payload": null
+        }
+      ],
+      "finding_candidates": [],
+      "category_scores": [],
+      "limitations": ["Field data was not available"]
+    }
+  ]
+}

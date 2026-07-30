@@ -192,6 +192,7 @@ $suiteSkillDirs = @(
     "seo-cluster",
     "seo-competitor-pages",
     "seo-content",
+    "seo-content-brief",
     "seo-dataforseo",
     "seo-drift",
     "seo-ecommerce",
@@ -208,6 +209,7 @@ $suiteSkillDirs = @(
     "seo-performance",
     "seo-plan",
     "seo-programmatic",
+    "seo-refuter",
     "seo-schema",
     "seo-sitemap",
     "seo-sxo",
@@ -220,6 +222,8 @@ New-Item -ItemType Directory -Force -Path $agentDir | Out-Null
 
 $tempDir = Join-Path ([System.IO.Path]::GetTempPath()) ([System.Guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Force -Path $tempDir | Out-Null
+$deployed = $false
+$installComplete = $false
 try {
     $checkoutDir = Join-Path $tempDir "codex-seo"
 
@@ -235,49 +239,29 @@ try {
     }
     $installedCommit = $commitResult.Output[0].Trim()
 
-    Write-Host "[INFO] Resetting existing Codex SEO install..." -ForegroundColor Yellow
-    foreach ($suiteName in $suiteSkillDirs) {
-        Remove-PathIfExists -Path (Join-Path $skillsRoot $suiteName)
+    Write-Host "[INFO] Installing transactionally with file-integrity tracking..." -ForegroundColor Yellow
+    $installManager = Join-Path $checkoutDir "scripts\install_manager.py"
+    $installJsonPath = Join-Path $tempDir "install-result.json"
+    if (-not (Test-Path $installManager)) {
+        throw "Transactional install manager is missing from the selected release."
     }
-    Get-ChildItem -Path $agentDir -Filter "seo-*.md" -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
-    Get-ChildItem -Path $agentDir -Filter "seo-*.toml" -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
-
-    Write-Host "[INFO] Installing skill files..." -ForegroundColor Yellow
-
-    $skillsSource = Join-Path $checkoutDir "skills"
-    if (Test-Path $skillsSource) {
-        Get-ChildItem -Path $skillsSource -Directory | ForEach-Object {
-            $target = Join-Path $skillsRoot $_.Name
-            New-Item -ItemType Directory -Force -Path $target | Out-Null
-            Copy-Item -Path (Join-Path $_.FullName "*") -Destination $target -Recurse -Force
-        }
+    $installArgs = @()
+    $installArgs += $python.Args
+    $installArgs += @(
+        $installManager,
+        "install",
+        "--source",
+        $checkoutDir,
+        "--codex-root",
+        $codexRoot,
+        "--json-output",
+        $installJsonPath
+    )
+    $installResult = Invoke-External -Exe $python.Exe -Args $installArgs -Quiet
+    if ($installResult.ExitCode -ne 0 -or -not (Test-Path $installJsonPath)) {
+        throw "Transactional deployment failed; the previous install was restored."
     }
-
-    foreach ($pathName in @("scripts", "schema", "pdf", "hooks", "extensions")) {
-        $sourcePath = Join-Path $checkoutDir $pathName
-        if (Test-Path $sourcePath) {
-            $targetPath = Join-Path $skillDir $pathName
-            New-Item -ItemType Directory -Force -Path $targetPath | Out-Null
-            Copy-Item -Path (Join-Path $sourcePath "*") -Destination $targetPath -Recurse -Force
-        }
-    }
-
-    Get-ChildItem -Path $checkoutDir -Filter "requirements*.txt" -File -ErrorAction SilentlyContinue | ForEach-Object {
-        Copy-Item -Path $_.FullName -Destination (Join-Path $skillDir $_.Name) -Force
-    }
-
-    foreach ($doc in @("CHANGELOG.md", "README.md")) {
-        $sourceDoc = Join-Path $checkoutDir $doc
-        if (Test-Path $sourceDoc) {
-            Copy-Item -Path $sourceDoc -Destination (Join-Path $skillDir $doc) -Force
-        }
-    }
-
-    Write-Host "[INFO] Installing agent profiles..." -ForegroundColor Yellow
-    $agentsSource = Join-Path $checkoutDir "agents"
-    if (Test-Path $agentsSource) {
-        Copy-Item -Path (Join-Path $agentsSource "*.toml") -Destination $agentDir -Force
-    }
+    $deployed = $true
 
     $bootstrapScript = Join-Path $skillDir "scripts\bootstrap_environment.py"
     if (-not (Test-Path $bootstrapScript)) {
@@ -327,6 +311,7 @@ try {
         }
         throw "Codex SEO runtime bootstrap failed."
     }
+    $installComplete = $true
 
     $optionalFailedGroups = @()
     if ($null -ne $bootstrapPayload.optional_failed_groups) {
@@ -353,6 +338,24 @@ try {
     Write-Host "  2. Verify the runtime: $($bootstrapPayload.python) $skillDir\scripts\verify_environment.py"
     Write-Host "  3. Ask Codex to use the SEO skill for an audit or content task"
     Write-Host ""
+} catch {
+    if ($deployed -and -not $installComplete) {
+        Write-Host "[WARN] Installation did not complete; restoring the previous managed state." -ForegroundColor Yellow
+        $installedManager = Join-Path $skillDir "scripts\install_manager.py"
+        if (Test-Path $installedManager) {
+            $rollbackArgs = @()
+            $rollbackArgs += $python.Args
+            $rollbackArgs += @($installedManager, "rollback", "--codex-root", $codexRoot, "--json")
+            $rollbackResult = Invoke-External -Exe $python.Exe -Args $rollbackArgs -Quiet
+            if ($rollbackResult.ExitCode -ne 0) {
+                $uninstallArgs = @()
+                $uninstallArgs += $python.Args
+                $uninstallArgs += @($installedManager, "uninstall", "--codex-root", $codexRoot, "--json")
+                Invoke-External -Exe $python.Exe -Args $uninstallArgs -Quiet | Out-Null
+            }
+        }
+    }
+    throw
 } finally {
     if (Test-Path $tempDir) {
         Remove-Item -Path $tempDir -Recurse -Force -ErrorAction SilentlyContinue

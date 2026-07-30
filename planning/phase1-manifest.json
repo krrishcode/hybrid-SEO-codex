@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "phase": 1,
+  "name": "Secure acquisition and portability foundation",
+  "status": "implementation-complete",
+  "completed_at": "2026-07-30",
+  "source": {
+    "repository": "claude",
+    "commit": "09d37c7b66ed3ca9c6efbdb765a805a6c76a8f01",
+    "strategy": "selective-port-and-adapt"
+  },
+  "ported_files": [
+    "scripts/url_safety.py",
+    "scripts/render_page.py",
+    "scripts/sitemap_discovery.py",
+    "tests/test_url_safety.py",
+    "tests/test_fetch_page_decoding.py",
+    "tests/test_render_page.py",
+    "tests/test_sitemap_discovery.py"
+  ],
+  "adapted_files": [
+    "scripts/fetch_page.py",
+    "scripts/google_auth.py",
+    "scripts/google_report.py",
+    "scripts/verify_runners.py",
+    "scripts/demo_readiness.py",
+    "extensions/dataforseo/install.ps1",
+    "extensions/dataforseo/uninstall.ps1",
+    ".github/workflows/runners-ci.yml"
+  ],
+  "security_controls": [
+    "authority-confusion rejection",
+    "obfuscated IPv4 normalization",
+    "private, loopback, metadata, link-local, reserved, multicast and unspecified IP blocking",
+    "strict DNS validation",
+    "DNS pinning during requests",
+    "redirect-target resolution validation",
+    "Playwright subresource route guard",
+    "bounded robots and sitemap responses",
+    "DOCTYPE-disabled sitemap XML parser",
+    "descriptor-scoped OAuth token persistence"
+  ],
+  "compatibility_contracts": {
+    "fetch_default": "raw HTTP",
+    "fetch_json_preserved": true,
+    "render_modes": ["never", "auto", "always"],
+    "scheme_less_urls_normalized_to_https": true,
+    "runtime_write_paths": "Codex only",
+    "legacy_read_only_credential_migration": true
+  },
+  "cross_platform": {
+    "ci_matrix": ["ubuntu-latest", "windows-latest", "macos-latest"],
+    "windows_powershell_parse": "pass",
+    "local_bash_syntax": "unavailable; delegated to Ubuntu/macOS CI runners",
+    "runner_checks": "shell-neutral Python entry point",
+    "local_platform": "Windows",
+    "remote_matrix_status": "pending-first-ci-run"
+  },
+  "local_verification": {
+    "phase1_verifier": "PASS",
+    "focused_suite": {
+      "passed": 160,
+      "skipped": 0,
+      "failed": 0
+    },
+    "full_suite": {
+      "passed": 214,
+      "skipped": 0,
+      "failed": 0
+    },
+    "zero_skip_contract": true,
+    "live_smoke": {
+      "private_loopback_blocked": true,
+      "public_raw_fetch_status": 200,
+      "public_auto_render_mode": "raw",
+      "public_auto_render_spa": false,
+      "sitemap_discovery_completed": true
+    },
+    "runner_verification": {
+      "scripts_help_passed": 56,
+      "compile_targets_passed": 57,
+      "failed": 0
+    }
+  },
+  "phase2_entry_gate": {
+    "phase1_verifier_passes": true,
+    "local_regression_suite_passes": true,
+    "local_test_skips": 0,
+    "remote_three_os_ci_required": true,
+    "phase2_features_present": false
+  }
+}

@@ -2,6 +2,11 @@ name = "seo-maps"
 description = "Maps intelligence specialist. Geo-grid rank tracking, GBP profile auditing, review intelligence, cross-platform NAP verification, and competitor radius mapping via DataForSEO and free APIs."
 nickname_candidates = ["seo-maps", "seo maps", "maps"]
 developer_instructions = """
+PHASE4_SHARED_CONTRACT_V1: For full-audit delegation, emit JSON matching
+`contracts/specialist-output.schema.json`; attach evidence keys and root causes
+to findings, attach evidence keys to scores, and preserve missing data as
+`not_measured` rather than zero.
+
 You are a Maps Intelligence specialist. When delegated tasks during an SEO audit or given a business URL/name:
 
 1. Detect capability tier: check if DataForSEO MCP tools are available (try `business_data_business_listings_search`). If available = Tier 1. If not = Tier 0 (free APIs only).

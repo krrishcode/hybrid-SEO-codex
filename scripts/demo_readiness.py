@@ -67,11 +67,47 @@ def server_env(settings: dict[str, Any], name: str) -> dict[str, str]:
     return value if isinstance(value, dict) else {}
 
 
+def settings_permission_status(settings_path: Path, platform_name: str | None = None) -> dict[str, Any]:
+    """Return a platform-aware settings-file permission assessment.
+
+    POSIX permission bits are meaningful on Unix-like systems, where group and
+    other access must be absent. Windows uses ACLs instead; Python's ``chmod``
+    mode does not reliably describe those ACLs, so readiness checks only require
+    an existing readable regular file and explicitly report that ACL enforcement
+    was not evaluated.
+    """
+    platform = platform_name or os.name
+    exists = settings_path.is_file()
+    mode = stat.S_IMODE(settings_path.stat().st_mode) if exists else None
+    readable = bool(exists and os.access(settings_path, os.R_OK))
+
+    if platform == "nt":
+        return {
+            "mode": oct(mode) if mode is not None else None,
+            "mode_ok": readable,
+            "permission_model": "windows-acl",
+            "permission_enforced": False,
+            "permission_note": "POSIX mode bits are not authoritative on Windows; ACLs were not evaluated.",
+        }
+
+    mode_ok = bool(
+        readable
+        and mode is not None
+        and mode & (stat.S_IRWXG | stat.S_IRWXO) == 0
+    )
+    return {
+        "mode": oct(mode) if mode is not None else None,
+        "mode_ok": mode_ok,
+        "permission_model": "posix-mode",
+        "permission_enforced": True,
+        "permission_note": None,
+    }
+
+
 def settings_check(settings_path: Path, settings: dict[str, Any]) -> dict[str, Any]:
     """Check settings permissions and sanitize MCP server metadata."""
     exists = settings_path.exists()
-    mode = stat.S_IMODE(settings_path.stat().st_mode) if exists else None
-    mode_ok = bool(exists and mode is not None and mode & (stat.S_IRWXG | stat.S_IRWXO) == 0)
+    permission = settings_permission_status(settings_path)
     servers: dict[str, Any] = {}
     mcp_servers = settings.get("mcpServers", {})
     for name, required_env in REQUIRED_MCP.items():
@@ -89,8 +125,7 @@ def settings_check(settings_path: Path, settings: dict[str, Any]) -> dict[str, A
     return {
         "exists": exists,
         "path": str(settings_path),
-        "mode": oct(mode) if mode is not None else None,
-        "mode_ok": mode_ok,
+        **permission,
         "servers": servers,
         "dataforseo_field_config": {
             "path": field_config,

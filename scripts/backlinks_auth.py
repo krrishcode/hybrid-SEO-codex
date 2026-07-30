@@ -83,12 +83,13 @@ def load_config() -> dict:
     are filled from environment variables.
 
     Returns:
-        Dictionary with keys: moz_api_key, bing_api_key,
+        Dictionary with keys: moz_api_key, bing_api_key, bing_access_token,
         bing_verified_sites, commoncrawl_cache_dir.
     """
     config = {
         "moz_api_key": None,
         "bing_api_key": None,
+        "bing_access_token": None,
         "bing_verified_sites": [],
         "commoncrawl_cache_dir": CACHE_DIR,
     }
@@ -111,6 +112,8 @@ def load_config() -> dict:
 
     if not config["bing_api_key"]:
         config["bing_api_key"] = os.environ.get("BING_WEBMASTER_API_KEY")
+    if not config["bing_access_token"]:
+        config["bing_access_token"] = os.environ.get("BING_WEBMASTER_ACCESS_TOKEN")
 
     # Expand cache dir path
     cache_dir = config.get("commoncrawl_cache_dir", CACHE_DIR)
@@ -158,9 +161,10 @@ def check_credentials(service: str) -> dict:
 
     elif service == "bing":
         api_key = config.get("bing_api_key")
-        if api_key:
+        access_token = config.get("bing_access_token")
+        if api_key or access_token:
             result["available"] = True
-            result["method"] = "api_key"
+            result["method"] = "oauth_bearer" if access_token else "api_key"
             sites = config.get("bing_verified_sites", [])
             if sites:
                 result["verified_sites"] = sites
@@ -223,7 +227,7 @@ def detect_tier() -> dict:
     config = load_config()
 
     has_moz = bool(config.get("moz_api_key"))
-    has_bing = bool(config.get("bing_api_key"))
+    has_bing = bool(config.get("bing_api_key") or config.get("bing_access_token"))
 
     if has_moz and has_bing:
         return {
@@ -279,6 +283,12 @@ def get_bing_api_key() -> Optional[str]:
     """Get the Bing Webmaster API key from config or environment."""
     config = load_config()
     return config.get("bing_api_key")
+
+
+def get_bing_access_token() -> Optional[str]:
+    """Get a Bing Webmaster OAuth access token without logging its value."""
+    config = load_config()
+    return config.get("bing_access_token")
 
 
 def get_bing_verified_sites() -> list:

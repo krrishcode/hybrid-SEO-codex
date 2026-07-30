@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "scenarios": {
+    "mixed": {
+      "env": {
+        "DATAFORSEO_LOGIN": "phase5-user@example.invalid",
+        "DATAFORSEO_PASSWORD": "phase5-secret-password",
+        "AHREFS_API_TOKEN": "phase5-ahrefs-secret",
+        "FIRECRAWL_API_KEY": "phase5-firecrawl-secret"
+      },
+      "adapters": ["dataforseo", "firecrawl"],
+      "failures": {
+        "firecrawl": "health probe rejected phase5-firecrawl-secret"
+      },
+      "executable_versions": {
+        "node": "v22.18.0",
+        "npx": "10.9.3"
+      },
+      "expect": {
+        "dataforseo": "ready",
+        "profound": "unavailable",
+        "ahrefs": "partial",
+        "firecrawl": "failed"
+      }
+    },
+    "backlink_fallback": {
+      "env": {},
+      "adapters": [],
+      "failures": {},
+      "executable_versions": {
+        "node": "v22.18.0",
+        "npx": "10.9.3"
+      },
+      "expect_selected": {
+        "backlinks.metrics": "commoncrawl"
+      }
+    }
+  }
+}

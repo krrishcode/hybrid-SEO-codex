@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "policy": "selective-review-required",
+  "branches": {
+    "codex": "main",
+    "claude": "main"
+  },
+  "maximum_unreviewed_commits": 0,
+  "network_failure": "fail-scheduled-check",
+  "instructions": "Do not merge automatically. Review changed upstream paths, update upstream.lock.json only after tests and phase ownership review, then regenerate the signed release manifest."
+}

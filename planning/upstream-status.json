@@ -1,0 +1,27 @@
+{
+  "automatic_merge": false,
+  "checked_on": "2026-07-31",
+  "errors": [],
+  "mode": "remote-read-only",
+  "policy": "selective-review-required",
+  "repositories": {
+    "claude": {
+      "branch": "main",
+      "latest_commit": "09d37c7b66ed3ca9c6efbdb765a805a6c76a8f01",
+      "locked_commit": "09d37c7b66ed3ca9c6efbdb765a805a6c76a8f01",
+      "status": "current",
+      "unreviewed_commit_count": 0,
+      "url": "https://github.com/AgriciDaniel/claude-seo.git"
+    },
+    "codex": {
+      "branch": "main",
+      "latest_commit": "97c59bcdac3c9538bf0e3ae456c1e73aa387f85a",
+      "locked_commit": "97c59bcdac3c9538bf0e3ae456c1e73aa387f85a",
+      "status": "current",
+      "unreviewed_commit_count": 0,
+      "url": "https://github.com/AgriciDaniel/codex-seo.git"
+    }
+  },
+  "schema_version": "1.0",
+  "status": "current"
+}

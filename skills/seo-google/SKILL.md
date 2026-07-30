@@ -19,6 +19,11 @@ metadata:
 ---
 
 # Google SEO APIs
+
+Use `scripts/lcp_subparts.py <url> --json` for CrUX LCP decomposition. API keys
+must travel in headers and must never appear in artifacts or logs. Consult
+`references/dma-consent-mode-v2.md` for consent-mode analysis and represent
+unavailable Google data as `not_measured`, never zero.
 ## Shared Data Cache
 
 **Step 0 -- Check shared data cache:**

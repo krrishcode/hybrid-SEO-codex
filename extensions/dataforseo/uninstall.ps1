@@ -2,7 +2,7 @@
 
 $ErrorActionPreference = "Stop"
 
-Write-Host "→ Uninstalling DataForSEO extension..." -ForegroundColor Yellow
+Write-Host "-> Uninstalling DataForSEO extension..." -ForegroundColor Yellow
 
 $CodexRoot = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" }
 $SkillsRoot = Join-Path $CodexRoot "skills"
@@ -50,13 +50,13 @@ if 'mcpServers' in settings and 'dataforseo' in settings['mcpServers']:
 "@
         $result = & $pyExe -c $pyScript 2>&1
         if ($LASTEXITCODE -eq 0) {
-            Write-Host "  ✓ Removed dataforseo from settings.json" -ForegroundColor Green
+            Write-Host "  [OK] Removed dataforseo from settings.json" -ForegroundColor Green
         } else {
-            Write-Host "  ⚠  Could not auto-remove MCP config. Remove 'dataforseo' from ~\.codex\settings.json manually." -ForegroundColor Yellow
+            Write-Host "  [WARN]  Could not auto-remove MCP config. Remove 'dataforseo' from ~\.codex\settings.json manually." -ForegroundColor Yellow
         }
     } else {
-        Write-Host "  ⚠  Python not found. Remove 'dataforseo' from ~\.codex\settings.json manually." -ForegroundColor Yellow
+        Write-Host "  [WARN]  Python not found. Remove 'dataforseo' from ~\.codex\settings.json manually." -ForegroundColor Yellow
     }
 }
 
-Write-Host "✓ DataForSEO extension uninstalled." -ForegroundColor Green
+Write-Host "[OK] DataForSEO extension uninstalled." -ForegroundColor Green

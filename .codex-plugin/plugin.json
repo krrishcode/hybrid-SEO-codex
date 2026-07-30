@@ -42,7 +42,7 @@
   "interface": {
     "displayName": "Codex SEO",
     "shortDescription": "Run SEO audits, schema checks, GEO analysis, and reports in Codex.",
-    "longDescription": "Codex SEO is a local SEO analysis suite with 1 orchestrator, 26 specialist workflows, 24 Codex agent profiles, shared cache artifacts, optional API integrations, and deterministic headless wrappers for repeatable audits and reports.",
+    "longDescription": "Codex SEO is a local SEO analysis suite with 1 orchestrator, 28 core specialist workflows, 5 optional provider skills, 26 Codex agent profiles, shared evidence contracts, independent refutation, deterministic provider fallback, and traceable audit synthesis.",
     "developerName": "AgriciDaniel",
     "category": "Productivity",
     "capabilities": [

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "phase": 0,
+  "name": "Baseline and design freeze",
+  "status": "complete",
+  "completed_at": "2026-07-30",
+  "baseline_inventory": {
+    "codex": {
+      "skills": 27,
+      "agents": 24,
+      "extensions": 3,
+      "python_scripts": 50,
+      "test_files": 11
+    },
+    "claude": {
+      "skills": 25,
+      "agents": 18,
+      "extensions": 8,
+      "python_scripts": 53,
+      "test_files": 35
+    }
+  },
+  "baseline_test": {
+    "command": "uvx --with-requirements requirements-core.txt --with-requirements requirements-report.txt --with-requirements requirements-google.txt --with-requirements requirements-visual.txt --with pytest pytest -p no:cacheprovider -q",
+    "passed": 54,
+    "failed": 2,
+    "skipped": 0,
+    "platform": "Windows",
+    "known_failures": [
+      "tests/test_demo_readiness.py::test_settings_check_is_sanitized",
+      "tests/test_demo_readiness.py::test_build_report_without_live_checks"
+    ],
+    "root_cause": "POSIX permission-bit expectation is applied on Windows"
+  },
+  "phase0_verification": {
+    "verifier": "PASS",
+    "focused_tests": {
+      "passed": 3,
+      "failed": 0
+    },
+    "full_suite_after_phase0": {
+      "passed": 57,
+      "failed": 2,
+      "new_failures": 0,
+      "failures_match_documented_baseline": true
+    },
+    "pre_phase1_baseline_fix": {
+      "status": "resolved",
+      "focused_tests_passed": 8,
+      "full_suite_passed": 62,
+      "full_suite_failed": 0,
+      "new_regressions": 0,
+      "resolution": "Platform-aware settings permission assessment preserves POSIX mode enforcement and reports Windows ACL checks without treating POSIX bits as authoritative."
+    }
+  },
+  "phase0_deliverables": [
+    "upstream.lock.json",
+    "planning/phase0-manifest.json",
+    "docs/PHASE-0-BASELINE.md",
+    "docs/HYBRID-ROADMAP.md",
+    "scripts/verify_phase0.py",
+    "tests/test_phase0_contract.py"
+  ],
+  "phase1_entry_gate": {
+    "phase0_verifier_passes": true,
+    "working_tree_contains_no_feature_ports": true,
+    "upstream_commits_are_locked": true,
+    "known_baseline_failures_are_documented": true
+  }
+}

@@ -14,6 +14,20 @@ metadata:
 ---
 
 # Content Quality & E-E-A-T Analysis
+
+## Deterministic Phase-3 tools
+
+```bash
+python scripts/content_quality.py page.txt --json
+python scripts/content_humanize.py page.txt --json
+python scripts/content_verify.py page.txt --json
+python scripts/specialist_evidence.py --capability content-verify --target example.com --input claims.json
+```
+
+These are advisory signals, not AI-authorship or factual-truth verdicts. Use
+Phase-1 acquisition before analyzing a URL and retain the Phase-2 evidence ID
+when escalating any finding.
+
 ## Shared Data Cache
 
 **Step 0 -- Check shared data cache:**

@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "phase": 2,
+  "name": "Evidence and finding contracts",
+  "status": "implementation-complete",
+  "completed_at": "2026-07-31",
+  "source": {
+    "strategy": "hybrid-native-contract-layer",
+    "codex_commit": "97c59bcdac3c9538bf0e3ae456c1e73aa387f85a",
+    "claude_commit": "09d37c7b66ed3ca9c6efbdb765a805a6c76a8f01",
+    "direct_claude_ports": [],
+    "reason": "The locked Claude tree has specialist outputs but no reusable evidence/finding contract engine."
+  },
+  "deliverables": [
+    "contracts/README.md",
+    "contracts/evidence.schema.json",
+    "contracts/finding.schema.json",
+    "contracts/contradiction.schema.json",
+    "contracts/replay-bundle.schema.json",
+    "scripts/evidence_contracts.py",
+    "scripts/collect_evidence.py",
+    "scripts/replay_evidence.py",
+    "tests/fixtures/phase2/captured-homepage.json",
+    "tests/test_evidence_contracts.py",
+    "tests/test_phase2_contract.py",
+    "scripts/verify_phase2.py",
+    "docs/PHASE-2-EVIDENCE-CONTRACTS.md"
+  ],
+  "adapted_files": [
+    "requirements-core.txt",
+    "skills/seo/references/shared-data-cache.md",
+    "scripts/verify_phase0.py",
+    "scripts/verify_phase1.py",
+    "tests/test_phase0_contract.py",
+    "tests/test_phase1_contract.py"
+  ],
+  "identity_contract": {
+    "algorithm": "SHA-256",
+    "serialization": "UTF-8 canonical JSON",
+    "normalization": ["Unicode NFC", "sorted object keys", "finite normalized numbers", "preserved array order"],
+    "capture_timestamp_in_evidence_identity": false
+  },
+  "finding_gates": {
+    "critical": "confidence >= 0.90 and two independent measured direct sources",
+    "high": "confidence >= 0.75 and measured direct evidence",
+    "medium": "confidence >= 0.50 and measured or partial evidence",
+    "low": "confidence >= 0.25 and measured or partial evidence",
+    "info": "coverage and non-actionable observations allowed"
+  },
+  "provider_states": ["measured", "partial", "failed", "not_measured"],
+  "missing_provider_policy": "not_measured with null payload and explicit reason; never numeric zero",
+  "deduplication": "rule, category, target and assertion fingerprint; evidence IDs merged deterministically",
+  "contradictions": "same target/subject/predicate with different values remains explicit and unresolved",
+  "entry_gate": {
+    "phase1_verifier": "PASS",
+    "local_phase1_tests": "214 passed, 0 skipped",
+    "remote_three_os_ci": "pending-first-ci-run",
+    "user_directed_local_progression": true
+  },
+  "local_verification": {
+    "phase2_verifier": "PASS",
+    "focused_suite": {"passed": 31, "skipped": 0, "failed": 0},
+    "full_suite": {"passed": 235, "skipped": 0, "failed": 0},
+    "offline_replay_identical": true,
+    "draft_2020_12_instance_validation": "PASS",
+    "runner_verification": {
+      "scripts_help_passed": 60,
+      "compile_targets_passed": 61,
+      "failed": 0
+    }
+  },
+  "phase3_entry_gate": {
+    "phase2_verifier_passes": true,
+    "local_regression_suite_passes": true,
+    "local_test_skips": 0,
+    "remote_three_os_ci_required": true,
+    "phase3_features_present": false
+  }
+}

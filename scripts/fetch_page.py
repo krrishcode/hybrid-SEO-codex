@@ -2,13 +2,22 @@
 """
 Fetch a web page with proper headers and error handling.
 
+The raw HTTP path uses DNS-pinned URL safety, while ``--render`` can
+delegate to the SPA-aware browser fallback without changing the default
+Codex JSON/headless contract.
+
 Usage:
     python fetch_page.py https://example.com
     python fetch_page.py https://example.com --output page.html
+    python fetch_page.py https://example.com --render auto
 """
+
+from __future__ import annotations
 
 import argparse
 import json
+import os
+import re
 import sys
 from typing import Optional
 
@@ -18,16 +27,15 @@ except ImportError:
     print("Error: requests library required. Install with: pip install requests")
     sys.exit(1)
 
-try:
-    from seo_pipeline_utils import build_session, validate_public_url
-except ImportError:
-    build_session = None
-    validate_public_url = None
+_SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+from url_safety import URLSafetyError, safe_requests_session, validate_url_strict  # noqa: E402
 
 
 DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 CodexSEO/1.0"
+    "(KHTML, like Gecko) Chrome/150.0.7871.114 Safari/537.36 CodexSEO/2.0"
 )
 
 # Googlebot UA for prerender/dynamic rendering detection.
@@ -46,6 +54,57 @@ DEFAULT_HEADERS = {
     "Accept-Encoding": "gzip, deflate",
     "Connection": "keep-alive",
 }
+
+_CONTENT_TYPE_CHARSET_RE = re.compile(r"charset\s*=\s*['\"]?([^;,'\"\s>]+)", re.IGNORECASE)
+_META_CHARSET_RE = re.compile(
+    r"<meta[^>]+charset\s*=\s*['\"]?([^;,'\"\s/>]+)",
+    re.IGNORECASE,
+)
+_BOMS = (
+    (b"\xef\xbb\xbf", "utf-8-sig"),
+    (b"\xff\xfe", "utf-16-le"),
+    (b"\xfe\xff", "utf-16-be"),
+)
+
+
+def _decode_bytes(raw: bytes, encoding: str) -> str:
+    """Decode bytes with replacement and a safe fallback for unknown codecs."""
+    try:
+        return raw.decode(encoding, errors="replace")
+    except LookupError:
+        return raw.decode("utf-8", errors="replace")
+
+
+def _extract_charset_from_content_type(content_type: str) -> str | None:
+    """Extract an HTTP Content-Type charset token."""
+    match = _CONTENT_TYPE_CHARSET_RE.search(content_type or "")
+    return match.group(1).strip() if match else None
+
+
+def _extract_meta_charset(raw: bytes) -> str | None:
+    """Extract an early HTML meta charset without decoding the full response."""
+    head = raw[:4096].decode("ascii", errors="ignore")
+    match = _META_CHARSET_RE.search(head)
+    return match.group(1).strip() if match else None
+
+
+def _decode_response_content(response) -> str:
+    """Decode HTTP bytes deterministically for stable SEO snapshots."""
+    raw = response.content or b""
+    for marker, encoding in _BOMS:
+        if raw.startswith(marker):
+            return _decode_bytes(raw, encoding)
+
+    content_type = response.headers.get("Content-Type", "") if response.headers else ""
+    charset = _extract_charset_from_content_type(content_type)
+    if charset:
+        return _decode_bytes(raw, charset)
+
+    charset = _extract_meta_charset(raw)
+    if charset:
+        return _decode_bytes(raw, charset)
+
+    return raw.decode("utf-8", errors="replace")
 
 
 def fetch_page(
@@ -79,41 +138,46 @@ def fetch_page(
         "content": None,
         "headers": {},
         "redirect_chain": [],
+        "redirect_details": [],
         "error": None,
     }
 
+    if "://" not in url:
+        url = f"https://{url}"
+
     try:
-        if not validate_public_url or not build_session:
-            result["error"] = "Public URL validation helpers are unavailable."
-            return result
-        url = validate_public_url(url)
-    except ValueError as exc:
-        result["error"] = str(exc)
+        normalized_url, _pinned_ip = validate_url_strict(url)
+    except URLSafetyError as exc:
+        result["error"] = f"url_safety: {exc}"
         return result
 
+    result["url"] = normalized_url
+    headers = dict(DEFAULT_HEADERS)
+    if user_agent:
+        headers["User-Agent"] = user_agent
+
     try:
-        session = build_session()
-        session.max_redirects = max_redirects
-
-        headers = dict(DEFAULT_HEADERS)
-        if user_agent:
-            headers["User-Agent"] = user_agent
-
-        response = session.get(
-            url,
-            headers=headers,
-            timeout=timeout,
-            allow_redirects=follow_redirects,
-        )
+        with safe_requests_session(normalized_url) as session:
+            session.max_redirects = max_redirects
+            response = session.get(
+                normalized_url,
+                headers=headers,
+                timeout=timeout,
+                allow_redirects=follow_redirects,
+            )
 
         result["url"] = response.url
         result["status_code"] = response.status_code
-        result["content"] = response.text
+        result["content"] = _decode_response_content(response)
         result["headers"] = dict(response.headers)
 
         # Track redirect chain
         if response.history:
             result["redirect_chain"] = [r.url for r in response.history]
+            result["redirect_details"] = [
+                {"url": item.url, "status_code": item.status_code}
+                for item in response.history
+            ]
 
     except requests.exceptions.Timeout:
         result["error"] = f"Request timed out after {timeout} seconds"
@@ -125,6 +189,8 @@ def fetch_page(
         result["error"] = f"Connection error: {e}"
     except requests.exceptions.RequestException as e:
         result["error"] = f"Request failed: {e}"
+    except URLSafetyError as e:
+        result["error"] = f"url_safety: {e}"
 
     return result
 
@@ -145,12 +211,54 @@ def main():
             "Compare response size with default UA to identify SPA prerender configuration."
         ),
     )
+    parser.add_argument(
+        "--render",
+        choices=("auto", "always", "never"),
+        default="never",
+        help=(
+            "SPA-aware mode: auto renders detected shells, always forces browser rendering, "
+            "and never preserves the raw HTTP path."
+        ),
+    )
 
     args = parser.parse_args()
 
     ua = args.user_agent
     if args.googlebot:
         ua = GOOGLEBOT_USER_AGENT
+
+    if args.render != "never":
+        from render_page import render_page as render
+
+        rendered = render(
+            args.url,
+            mode=args.render,
+            timeout_ms=args.timeout * 1000,
+            user_agent=ua,
+        )
+        if rendered["error"]:
+            if args.json:
+                print(json.dumps(rendered, indent=2))
+            else:
+                print(f"Error: {rendered['error']}", file=sys.stderr)
+            sys.exit(1)
+        if args.json:
+            payload = {key: value for key, value in rendered.items() if key != "content"}
+            payload["content_length"] = len(rendered.get("content") or "")
+            print(json.dumps(payload, indent=2))
+        elif args.output:
+            with open(args.output, "w", encoding="utf-8") as file_handle:
+                file_handle.write(rendered["content"] or "")
+            print(f"Saved to {args.output}")
+        else:
+            print(rendered["content"])
+        if not args.json:
+            print(
+                f"\nURL: {rendered['url']}\nStatus: {rendered['status_code']} | "
+                f"render={rendered['mode_used']} | is_spa={rendered['is_spa']}",
+                file=sys.stderr,
+            )
+        return
 
     result = fetch_page(
         args.url,
@@ -181,7 +289,11 @@ def main():
     if not args.json:
         print(f"\nURL: {result['url']}", file=sys.stderr)
         print(f"Status: {result['status_code']}", file=sys.stderr)
-        if result["redirect_chain"]:
+        if result["redirect_details"]:
+            for redirect in result["redirect_details"]:
+                print(f"  {redirect['status_code']} -> {redirect['url']}", file=sys.stderr)
+            print(f"  {result['status_code']} -> {result['url']} (final)", file=sys.stderr)
+        elif result["redirect_chain"]:
             print(f"Redirects: {' -> '.join(result['redirect_chain'])}", file=sys.stderr)
 
 

@@ -18,6 +18,10 @@ metadata:
 ---
 
 # AI Search / GEO Optimization (February 2026)
+
+Use `scripts/agent_ux_check.py <url> --json` when browser-agent usability is in
+scope. Its DOM and accessibility-tree findings measure operability only; they do
+not prove AI citation or ranking effects. Acquisition must use Phase-1 safety.
 ## Shared Data Cache
 
 **Step 0 -- Check shared data cache:**

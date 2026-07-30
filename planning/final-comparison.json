@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "compared_commits": {
+    "claude_seo": "09d37c7b66ed3ca9c6efbdb765a805a6c76a8f01",
+    "codex_baseline": "97c59bcdac3c9538bf0e3ae456c1e73aa387f85a"
+  },
+  "hybrid_inventory": {
+    "skills": 29,
+    "toml_agents": 26,
+    "extensions": 8
+  },
+  "claude_inventory": {
+    "skills": 25,
+    "markdown_agents": 18,
+    "extensions": 8
+  },
+  "benchmark": {
+    "suite": "phase7-golden-v1",
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_positive_rate": 0.0,
+    "expectation_coverage": 1.0,
+    "reproducibility": 1.0
+  },
+  "conclusion": "For Codex execution, the Hybrid is stronger on native TOML delegation, evidence contracts, adversarial refutation, missing-data semantics, transactional packaging, embedded signature verification, and executable offline quality gates. Claude SEO remains the broader upstream source and maintenance reference; feature claims are not generalized beyond the locked commits and measured benchmark corpus."
+}

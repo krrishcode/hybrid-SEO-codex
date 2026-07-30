@@ -8,16 +8,16 @@
 
 # Codex SEO - SEO Audit Skill Suite for Codex
 
-Codex-first SEO analysis suite with 1 orchestrator skill, 26 specialist workflows, 24 TOML agent profiles, MCP/API extensions, deterministic headless runners, and premium audit report generation.
+Codex-first SEO analysis suite with 1 orchestrator skill, 28 specialist workflows, 26 TOML agent profiles, evidence-aware routing, independent refutation, deterministic runners, and premium audit reporting.
 
 [![CI](https://github.com/AgriciDaniel/codex-seo/actions/workflows/runners-ci.yml/badge.svg)](https://github.com/AgriciDaniel/codex-seo/actions/workflows/runners-ci.yml)
 [![Release](https://img.shields.io/github/v/release/AgriciDaniel/codex-seo?label=Release)](https://github.com/AgriciDaniel/codex-seo/releases)
 [![Codex Skill](https://img.shields.io/badge/Codex-Skill_Suite-blue)](https://github.com/openai/codex)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](pyproject.toml)
-[![Workflows](https://img.shields.io/badge/SEO_Workflows-26-orange)](docs/COMMANDS.md)
+[![Workflows](https://img.shields.io/badge/SEO_Workflows-28-orange)](docs/COMMANDS.md)
 
-Codex SEO is a Codex-native port of [`AgriciDaniel/claude-seo`](https://github.com/AgriciDaniel/claude-seo), synchronized to upstream `main` at `a9cf338` and adapted for Codex skills, Codex plugins, TOML agents, shared cache artifacts, and repeatable local/API execution.
+Codex SEO uses the Codex repository locked at `97c59bc` as its execution base and selectively ports reviewed capabilities from Claude SEO commit `09d37c7`. Phase manifests preserve exact provenance; the project does not claim unreviewed synchronization with upstream `main`.
 
 It covers technical SEO, on-page analysis, content quality, E-E-A-T, schema markup, image optimization, sitemap architecture, Core Web Vitals, GEO/AEO for AI search, backlinks, local SEO, maps intelligence, Google APIs, semantic clustering, SXO, drift monitoring, e-commerce SEO, hreflang, FLOW prompts, DataForSEO, Firecrawl, and Gemini/nanobanana image workflows.
 
@@ -33,6 +33,7 @@ It covers technical SEO, on-page analysis, content quality, E-E-A-T, schema mark
 - [Headless/API Usage](#headlessapi-usage)
 - [Architecture](#architecture)
 - [Verification](#verification)
+- [Release Integrity](#release-integrity)
 - [Requirements](#requirements)
 - [Credentials And Cache](#credentials-and-cache)
 - [Security](#security)
@@ -47,7 +48,7 @@ It covers technical SEO, on-page analysis, content quality, E-E-A-T, schema mark
 - Repository visibility: public.
 - Current release: [`v1.9.6-codex.5`](https://github.com/AgriciDaniel/codex-seo/releases/tag/v1.9.6-codex.5).
 - Installer default ref: `v1.9.6-codex.5`.
-- Latest local validation: 52 tests passing, full installed smoke suite passing, demo readiness passing.
+- Latest local validation: 389 tests passing with zero skips, Phase 0-7 verifiers passing, golden benchmark thresholds passing, and signed release integrity passing.
 - Runtime credentials stay outside the repo under Codex/local config paths.
 - Discovery topics: `codex`, `codex-cli`, `codex-skills`, `seo`, `ai-seo`, `ai-search`, `technical-seo`, `generative-engine-optimization`, `core-web-vitals`, `schema-markup`, `local-seo`, `ecommerce-seo`, `content-strategy`, `google-search-console`, `dataforseo`, `mcp`, `python`, `automation`, `marketing-automation`, `open-source`.
 
@@ -81,7 +82,12 @@ cd codex-seo
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-The installer copies the skill suite into `~/.codex/skills/`, installs TOML agents into `~/.codex/agents/`, creates a Python virtualenv at `~/.codex/skills/seo/.venv/`, installs core runtime dependencies, attempts optional capability groups, and verifies the runtime.
+The installer transactionally stages the skill suite, backs up replaced managed
+targets, records a SHA-256 ownership manifest under
+`~/.codex/.codex-seo/install-manifest.json`, installs TOML agents, creates the
+Python virtualenv, and verifies the runtime. Failed bootstrap restores the prior
+managed state. Unrelated user skills and agents are never swept by the
+manifest-based uninstaller.
 
 ### Installer Overrides
 
@@ -134,8 +140,8 @@ Codex SEO is designed as a Codex-first routing layer: the user can ask naturally
 flowchart LR
   user["User prompt<br/>natural language or /seo"] --> orchestrator["skills/seo/SKILL.md<br/>main orchestrator"]
   orchestrator --> cache[".seo-cache<br/>shared evidence"]
-  orchestrator --> skills["26 specialist<br/>SEO workflows"]
-  skills --> agents["24 TOML agents<br/>parallel analysis slices"]
+  orchestrator --> skills["28 specialist<br/>SEO workflows"]
+  skills --> agents["26 TOML agents<br/>contract-bound analysis slices"]
   skills --> scripts["scripts/<br/>deterministic runners"]
   scripts --> output["output/<br/>Markdown, JSON, HTML, PDF"]
   cache --> skills
@@ -156,6 +162,8 @@ flowchart LR
 | `/seo page <url>` | Deep single-page SEO analysis |
 | `/seo technical <url>` | Crawlability, indexability, security, JavaScript, CWV |
 | `/seo content <url>` | E-E-A-T, helpfulness, readability, AI citation readiness |
+| `/seo content-brief <keyword or url>` | Evidence-aware content brief or improvement outline |
+| `/seo orchestrate <fixture.json>` | Evidence-aware synthesis, refutation, and health scoring |
 | `/seo schema <url>` | Structured data detection, validation, and JSON-LD generation |
 | `/seo images <url>` | Alt text, image weight, formats, metadata, image SERP opportunities |
 | `/seo sitemap <url>` | XML sitemap discovery, quality gates, generation guidance |
@@ -292,6 +300,13 @@ sequenceDiagram
 | Google APIs | `seo-google`, `seo-performance` | `python scripts/google_auth.py --setup` | PageSpeed, CrUX, GSC, URL Inspection, Indexing API, GA4 |
 | Firecrawl | `seo-firecrawl` | `./extensions/firecrawl/install.sh` | JS-rendered crawl, scrape, site map |
 | Banana / Gemini | `seo-image-gen` | `./extensions/banana/install.sh` | AI image generation through `nanobanana-mcp` |
+| Ahrefs | `seo-ahrefs` | `./extensions/ahrefs/install.sh` | API v3 backlinks, organic, keywords, SERPs, Brand Radar |
+| Bing Webmaster | `seo-bing` | `./extensions/bing-webmaster/install.sh` | Verified-site search/link data and IndexNow |
+| SE Ranking | `seo-seranking` | `./extensions/seranking/install.sh` | SERP, keyword, backlink, audit, and AI Search data |
+| Profound | `seo-profound` | `./extensions/profound/install.sh` | Provider-specific AI visibility reports and time series |
+| Unlighthouse | `seo-unlighthouse` | `./extensions/unlighthouse/install.sh` | Bounded site-wide local Lighthouse lab audits |
+
+Optional Phase-5 installers copy skills only. They never prompt for or persist credentials. Keep secrets in the process environment or a secret manager, then use `python scripts/provider_registry.py --status --json` to distinguish `ready`, `partial`, `unavailable`, and `failed` states.
 
 Optional integrations enrich the same workflow surface. If credentials or MCP servers are missing, wrappers return `setup_required` or `mcp_configured` states with no fabricated live data.
 
@@ -413,8 +428,8 @@ codex-seo/
 ├── .codex-plugin/plugin.json        # Codex plugin manifest
 ├── skills/
 │   ├── seo/SKILL.md                 # Main orchestrator
-│   └── seo-*/SKILL.md               # 26 specialist workflows
-├── agents/                          # 24 Codex TOML agent profiles
+│   └── seo-*/SKILL.md               # 28 specialist workflows
+├── agents/                          # 26 Codex TOML agent profiles
 ├── scripts/                         # Deterministic runners and API helpers
 ├── extensions/
 │   ├── dataforseo/                  # DataForSEO MCP setup and docs
@@ -468,6 +483,22 @@ Current GitHub CI runs:
 - `python -m pytest tests/`
 - contract smoke checks for MCP-aware workflows
 
+## Release Integrity
+
+Phase 7 adds golden offline benchmarks, weekly read-only upstream-lag
+monitoring, and an Ed25519-signed release inventory:
+
+```bash
+python scripts/benchmark_suite.py --json
+python scripts/upstream_lag.py --refresh --fail-on-lag --json
+python scripts/release_integrity.py verify --json
+python scripts/verify_phase7.py --json
+```
+
+The signing private key is never stored in the repository. See
+[Phase 7 release and rollback instructions](docs/PHASE-7-RELEASE.md) and the
+[final Claude-vs-Hybrid evidence table](docs/CLAUDE-VS-HYBRID-EVIDENCE.md).
+
 ## Requirements
 
 - Codex CLI with local skills support
@@ -494,7 +525,7 @@ Legacy `~/.config/claude-seo/` and `~/.cache/claude-seo/` paths are read only as
 
 - URL-aware scripts block private, loopback, reserved, multicast, unspecified, and metadata hosts.
 - Credential setup writes outside tracked repo files.
-- Sensitive local settings are expected to use `0600` file permissions.
+- Sensitive local settings are expected to use `0600` permissions on POSIX systems. Windows readiness reports the ACL model separately because POSIX mode bits do not represent Windows ACLs.
 - DataForSEO calls use cost guardrails through `scripts/dataforseo_costs.py`.
 - Report vulnerabilities through [SECURITY.md](SECURITY.md).
 

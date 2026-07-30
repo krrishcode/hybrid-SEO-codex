@@ -22,6 +22,7 @@ import gzip
 import io
 import json
 import os
+import re
 import sys
 import time
 from typing import Optional
@@ -43,11 +44,16 @@ except ImportError:
 
 # Common Crawl web graph base URL (HTTP access to S3 bucket)
 CC_GRAPH_BASE = "https://data.commoncrawl.org/projects/hyperlinkgraph"
+CC_GRAPHINFO_URL = "https://index.commoncrawl.org/graphinfo.json"
 
 # Known recent releases (newest first).
 # Update periodically: check https://commoncrawl.github.io/cc-webgraph-statistics/
 # Naming convention: cc-main-YYYY-mon-mon-mon (quarterly, lowercase month abbreviations)
 KNOWN_RELEASES = [
+    "cc-main-2026-may-jun-jul",
+    "cc-main-2026-apr-may-jun",
+    "cc-main-2026-mar-apr-may",
+    "cc-main-2026-feb-mar-apr",
     "cc-main-2026-jan-feb-mar",
     "cc-main-2025-oct-nov-dec",
     "cc-main-2025-jul-aug-sep",
@@ -85,6 +91,20 @@ def _get_latest_release() -> Optional[str]:
     Returns:
         Release name (e.g., 'cc-main-2026-jan-feb-mar') or None.
     """
+    # Common Crawl publishes this ordered machine-readable index. Validate the
+    # identifier before using it to construct a fixed-origin download URL.
+    try:
+        response = requests.get(CC_GRAPHINFO_URL, timeout=10)
+        response.raise_for_status()
+        entries = response.json()
+        if isinstance(entries, list):
+            for entry in entries:
+                release = str(entry.get("id", "")) if isinstance(entry, dict) else ""
+                if re.fullmatch(r"cc-main-[a-z0-9-]+", release):
+                    return release
+    except (requests.exceptions.RequestException, ValueError):
+        pass
+
     for release in KNOWN_RELEASES:
         url = _graph_file_url(release, VERTICES_SUFFIX)
         try:

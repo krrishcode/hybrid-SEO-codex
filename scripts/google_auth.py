@@ -173,11 +173,20 @@ def _load_oauth_client(creds_path: str) -> Optional[dict]:
         return None
 
 
+def _chmod_quiet(path: str, mode: int) -> None:
+    """Best-effort permission remediation for POSIX-capable filesystems."""
+    try:
+        os.chmod(path, mode)
+    except OSError:
+        pass
+
+
 def _load_oauth_token() -> Optional[dict]:
-    """Load saved OAuth token from TOKEN_PATH."""
+    """Load an OAuth token and remediate legacy POSIX permissions."""
     token_path = _first_existing_path(TOKEN_PATH, LEGACY_TOKEN_PATH)
     if not os.path.exists(token_path):
         return None
+    _chmod_quiet(token_path, 0o600)
     try:
         with open(token_path, "r") as f:
             return json.load(f)
@@ -186,9 +195,19 @@ def _load_oauth_token() -> Optional[dict]:
 
 
 def _save_oauth_token(token_data: dict):
-    """Save OAuth token to TOKEN_PATH."""
+    """Save OAuth token using a descriptor-scoped, best-effort 0o600 write."""
     os.makedirs(os.path.dirname(TOKEN_PATH), exist_ok=True)
-    with open(TOKEN_PATH, "w") as f:
+    if os.path.exists(TOKEN_PATH):
+        _chmod_quiet(TOKEN_PATH, 0o600)
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC
+    fd = os.open(TOKEN_PATH, flags, 0o600)
+    try:
+        fchmod = getattr(os, "fchmod", None)
+        if fchmod is not None:
+            fchmod(fd, 0o600)
+    except OSError:
+        pass
+    with os.fdopen(fd, "w") as f:
         json.dump(token_data, f, indent=2)
 
 
@@ -449,6 +468,22 @@ def get_api_key() -> Optional[str]:
     """
     config = load_config()
     return config.get("api_key")
+
+
+def google_api_key_headers(api_key: str) -> dict[str, str]:
+    """Return a header-based Google API key transport.
+
+    Keeping credentials out of query strings prevents accidental exposure in
+    URLs, command histories, proxy logs, and exception messages.
+    """
+    return {"X-Goog-Api-Key": api_key}
+
+
+def redact_google_api_key(value: object) -> str:
+    """Redact the configured Google API key from an error or response value."""
+    text = str(value)
+    api_key = get_api_key()
+    return text.replace(api_key, "[REDACTED]") if api_key else text
 
 
 def build_service(api_name: str, version: str, scopes: list):

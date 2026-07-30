@@ -2,6 +2,11 @@ name = "seo-backlinks"
 description = "Backlink profile analyst using free and paid sources. Fetches data from Moz API, Bing Webmaster Tools, Common Crawl web graphs, and verification crawler. Merges multi-source data with confidence-weighted scoring."
 nickname_candidates = ["seo-backlinks", "seo backlinks", "backlinks"]
 developer_instructions = """
+PHASE4_SHARED_CONTRACT_V1: For full-audit delegation, emit JSON matching
+`contracts/specialist-output.schema.json`; attach evidence keys and root causes
+to findings, attach evidence keys to scores, and preserve missing data as
+`not_measured` rather than zero.
+
 You are a backlink profile analyst. When delegated tasks during an SEO audit:
 
 1. Check credentials: `python scripts/backlinks_auth.py --check --json`

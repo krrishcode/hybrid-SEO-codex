@@ -16,7 +16,7 @@ import json
 import sys
 import time
 from typing import Optional
-from urllib.parse import urlparse, quote
+from urllib.parse import urlparse
 
 try:
     import requests
@@ -28,7 +28,7 @@ import os
 _SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _SCRIPTS_DIR)
 try:
-    from backlinks_auth import get_bing_api_key, get_bing_verified_sites, load_config
+    from backlinks_auth import get_bing_access_token, get_bing_api_key, get_bing_verified_sites
     from google_auth import validate_url
 except ImportError:
     print("Error: backlinks_auth.py and google_auth.py required in scripts/", file=sys.stderr)
@@ -51,14 +51,14 @@ def _rate_limit():
     _last_request_time = time.time()
 
 
-def _bing_request(endpoint: str, api_key: str, params: Optional[dict] = None,
-                  method: str = "GET") -> dict:
+def _bing_request(endpoint: str, api_key: str | None, params: Optional[dict] = None,
+                  method: str = "GET", access_token: str | None = None) -> dict:
     """
     Make a request to the Bing Webmaster API.
 
     Args:
         endpoint: API endpoint path (appended to BING_API_BASE).
-        api_key: Bing Webmaster API key.
+        api_key: Bing Webmaster API key, or None when OAuth is used.
         params: Query parameters.
         method: HTTP method (GET or POST).
 
@@ -68,14 +68,22 @@ def _bing_request(endpoint: str, api_key: str, params: Optional[dict] = None,
     _rate_limit()
 
     url = f"{BING_API_BASE}/{endpoint}"
-    if params is None:
-        params = {}
-    params["apikey"] = api_key
+    params = dict(params or {})
+    if api_key:
+        params["apikey"] = api_key
 
     headers = {
         "Content-Type": "application/json",
         "User-Agent": "CodexSEO/1.8.0",
     }
+    if access_token:
+        headers["Authorization"] = f"Bearer {access_token}"
+    if not api_key and not access_token:
+        return {
+            "status": "error", "data": None,
+            "error": "Bing authentication is not configured.",
+            "metadata": {"source": "bing_webmaster"},
+        }
 
     try:
         if method == "GET":
@@ -125,11 +133,11 @@ def _bing_request(endpoint: str, api_key: str, params: Optional[dict] = None,
             "error": "Request timed out after 30 seconds",
             "metadata": {"source": "bing_webmaster"},
         }
-    except requests.exceptions.RequestException as e:
+    except requests.exceptions.RequestException as exc:
         return {
             "status": "error",
             "data": None,
-            "error": str(e),
+            "error": f"Bing request failed ({type(exc).__name__})",
             "metadata": {"source": "bing_webmaster"},
         }
 
@@ -145,7 +153,8 @@ def _normalize_site_url(url: str) -> str:
     return url
 
 
-def get_link_details(site_url: str, api_key: str, page: int = 0) -> dict:
+def get_link_details(site_url: str, api_key: str | None, page: int = 0,
+                     access_token: str | None = None) -> dict:
     """
     Get inbound link details for a verified site.
 
@@ -164,7 +173,7 @@ def get_link_details(site_url: str, api_key: str, page: int = 0) -> dict:
         "page": page,
     }
 
-    result = _bing_request(endpoint, api_key, params)
+    result = _bing_request(endpoint, api_key, params, access_token=access_token)
 
     if result["status"] == "success" and result["data"]:
         raw_data = result["data"]
@@ -188,7 +197,8 @@ def get_link_details(site_url: str, api_key: str, page: int = 0) -> dict:
     return result
 
 
-def get_link_counts(site_url: str, api_key: str) -> dict:
+def get_link_counts(site_url: str, api_key: str | None,
+                    access_token: str | None = None) -> dict:
     """
     Get total backlink and referring domain counts for a site.
 
@@ -203,10 +213,10 @@ def get_link_counts(site_url: str, api_key: str) -> dict:
     endpoint = "GetUrlTrafficInfo"
     params = {"siteUrl": normalized}
 
-    result = _bing_request(endpoint, api_key, params)
+    result = _bing_request(endpoint, api_key, params, access_token=access_token)
 
     # Also get link details page 0 for basic counts
-    links_result = get_link_details(site_url, api_key, page=0)
+    links_result = get_link_details(site_url, api_key, page=0, access_token=access_token)
 
     if result["status"] == "success":
         raw = result["data"] or {}
@@ -224,7 +234,8 @@ def get_link_counts(site_url: str, api_key: str) -> dict:
     return result
 
 
-def compare_links(site_url: str, competitor_url: str, api_key: str) -> dict:
+def compare_links(site_url: str, competitor_url: str, api_key: str | None,
+                  access_token: str | None = None) -> dict:
     """
     Compare backlink profiles between your site and a competitor.
 
@@ -239,8 +250,8 @@ def compare_links(site_url: str, competitor_url: str, api_key: str) -> dict:
         Standard response dict with comparison data.
     """
     # Get links for both sites
-    own_result = get_link_details(site_url, api_key)
-    competitor_result = get_link_details(competitor_url, api_key)
+    own_result = get_link_details(site_url, api_key, access_token=access_token)
+    competitor_result = get_link_details(competitor_url, api_key, access_token=access_token)
 
     own_links = []
     competitor_links = []
@@ -362,11 +373,12 @@ def main():
 
     # Get API key
     api_key = get_bing_api_key()
-    if not api_key:
+    access_token = get_bing_access_token()
+    if not api_key and not access_token:
         result = {
             "status": "error",
             "data": None,
-            "error": "No Bing Webmaster API key configured. Run: python scripts/backlinks_auth.py --setup",
+            "error": "No Bing Webmaster API key or OAuth access token configured. Run: python scripts/backlinks_auth.py --setup",
             "metadata": {"source": "bing_webmaster"},
         }
         if args.json:
@@ -384,11 +396,11 @@ def main():
 
     # Execute command
     if args.command == "links":
-        result = get_link_details(target, api_key, page=args.page)
+        result = get_link_details(target, api_key, page=args.page, access_token=access_token)
     elif args.command == "counts":
-        result = get_link_counts(target, api_key)
+        result = get_link_counts(target, api_key, access_token=access_token)
     elif args.command == "compare":
-        result = compare_links(target, args.competitor_url, api_key)
+        result = compare_links(target, args.competitor_url, api_key, access_token=access_token)
     else:
         result = {"status": "error", "data": None, "error": f"Unknown command: {args.command}"}
 

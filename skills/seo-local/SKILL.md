@@ -20,6 +20,11 @@ metadata:
 ---
 
 # Local SEO Analysis (March 2026)
+
+Before recommending GBP features, run
+`python scripts/gbp_deprecation_lint.py <artifact> --json`. Do not recommend
+retired GBP chat. Wrap durable results with
+`scripts/specialist_evidence.py --capability gbp-deprecation-lint`.
 ## Shared Data Cache
 
 **Step 0 -- Check shared data cache:**

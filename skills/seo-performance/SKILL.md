@@ -5,6 +5,11 @@ description: Performance specialist for full audits. Measures CWV (LCP/INP/CLS),
 
 # Performance Specialist
 
+Use `scripts/preload_check.py --json` for Speculation Rules, bfcache signals,
+and LCP hints, and `scripts/lcp_subparts.py --json` for CrUX field-data
+decomposition. Preserve source limitations and evidence IDs; do not convert a
+missing API key or absent field data into a zero performance value.
+
 Use this for the performance sub-track in full audits.
 
 ## Shared Data Cache

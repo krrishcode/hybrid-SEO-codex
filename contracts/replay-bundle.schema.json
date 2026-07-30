@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex-seo.local/contracts/replay-bundle.schema.json",
+  "title": "Hybrid Codex SEO offline replay bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "bundle_id", "fixture_sha256", "analyzer_input_sha256", "output_sha256", "analyzer_input", "findings", "contradictions"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "bundle_id": {"type": "string", "pattern": "^bundle_[a-f0-9]{64}$"},
+    "fixture_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "analyzer_input_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "output_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "analyzer_input": {
+      "type": "object",
+      "required": ["schema_version", "target", "evidence", "provider_coverage"],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "target": {"type": "object"},
+        "evidence": {"type": "array", "items": {"$ref": "evidence.schema.json"}},
+        "provider_coverage": {"type": "array"}
+      }
+    },
+    "findings": {"type": "array", "items": {"$ref": "finding.schema.json"}},
+    "contradictions": {"type": "array", "items": {"$ref": "contradiction.schema.json"}}
+  }
+}

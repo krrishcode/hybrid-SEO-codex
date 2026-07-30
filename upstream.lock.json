@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "locked_at": "2026-07-30",
+  "repositories": {
+    "codex": {
+      "url": "https://github.com/AgriciDaniel/codex-seo.git",
+      "ref": "main",
+      "commit": "97c59bcdac3c9538bf0e3ae456c1e73aa387f85a",
+      "version": "1.9.6+codex.5",
+      "role": "execution-and-packaging-base"
+    },
+    "claude": {
+      "url": "https://github.com/AgriciDaniel/claude-seo.git",
+      "ref": "main",
+      "commit": "09d37c7b66ed3ca9c6efbdb765a805a6c76a8f01",
+      "version": "2.2.4",
+      "role": "reviewed-capability-source"
+    }
+  },
+  "policy": {
+    "merge_strategy": "selective-port-only",
+    "allow_unlocked_upstream_reads": false,
+    "allow_claude_runtime_paths": false,
+    "require_phase_exit_gate": true
+  }
+}

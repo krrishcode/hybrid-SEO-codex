@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "phase": 3,
+  "name": "Specialist capability merge",
+  "status": "implementation-complete",
+  "completed_at": "2026-07-31",
+  "source": {
+    "strategy": "selective-port-review-and-hybrid-adaptation",
+    "codex_commit": "97c59bcdac3c9538bf0e3ae456c1e73aa387f85a",
+    "claude_commit": "09d37c7b66ed3ca9c6efbdb765a805a6c76a8f01",
+    "registry": "planning/phase3-capabilities.json"
+  },
+  "capability_count": 15,
+  "deliverables": [
+    "planning/phase3-capabilities.json",
+    "scripts/specialist_evidence.py",
+    "scripts/verify_phase3.py",
+    "skills/seo-content-brief/SKILL.md",
+    "agents/seo-content-brief.toml",
+    "docs/PHASE-3-SPECIALIST-MERGE.md",
+    "tests/test_specialist_evidence.py",
+    "tests/test_phase3_contract.py"
+  ],
+  "hybrid_controls": [
+    "Phase-1 URL safety for every networked specialist",
+    "Phase-2 deterministic evidence wrapping",
+    "locked source provenance in hashed payloads",
+    "current nested UCP profile plus legacy migration parsing",
+    "header-based Google API key transport and redaction",
+    "strict IndexNow key grammar and bounded batches",
+    "advisory language for unconfirmed ranking relationships",
+    "not_measured provider semantics"
+  ],
+  "scope_exclusions": [
+    "Phase-4 refuter and orchestration",
+    "Phase-5 provider adapters and Unlighthouse",
+    "unverified secondary-source llms.txt claims"
+  ],
+  "local_verification": {
+    "phase3_verifier": "PASS",
+    "focused_import_suite": {"passed": 96, "skipped": 0, "failed": 0},
+    "phase3_contract_suite": {"passed": 22, "skipped": 0, "failed": 0},
+    "full_suite": {"passed": 338, "skipped": 0, "failed": 0},
+    "content_brief_skill_validation": "PASS",
+    "runner_verification": {
+      "status": "PASS",
+      "scripts_help_passed": 76,
+      "compile_targets_passed": 77,
+      "failed": 0
+    }
+  },
+  "phase4_entry_gate": {
+    "phase3_verifier_passes": true,
+    "local_regression_suite_passes": true,
+    "local_test_skips": 0,
+    "remote_three_os_ci_required": true,
+    "phase4_features_present": false
+  }
+}

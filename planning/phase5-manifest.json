@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "phase": 5,
+  "name": "Provider adapter layer",
+  "status": "implementation-complete",
+  "completed_at": "2026-07-31",
+  "source": {
+    "strategy": "locked-selective-port-plus-provider-neutral-contract",
+    "codex_commit": "97c59bcdac3c9538bf0e3ae456c1e73aa387f85a",
+    "claude_commit": "09d37c7b66ed3ca9c6efbdb765a805a6c76a8f01",
+    "direct_claude_ports": [
+      "extensions/ahrefs",
+      "extensions/bing-webmaster",
+      "extensions/seranking",
+      "extensions/profound",
+      "extensions/unlighthouse",
+      "scripts/unlighthouse_run.py"
+    ],
+    "adaptations": [
+      "Codex paths and natural-language routing",
+      "current official API/auth requirements",
+      "credential-free optional installers",
+      "Unlighthouse 0.18.0 and Node.js 22.18+",
+      "provider-neutral readiness and evidence-state mapping"
+    ]
+  },
+  "deliverables": [
+    "planning/provider-capabilities.json",
+    "contracts/provider-status.schema.json",
+    "scripts/provider_registry.py",
+    "scripts/provider_extension.py",
+    "scripts/unlighthouse_run.py",
+    "extensions/ahrefs",
+    "extensions/bing-webmaster",
+    "extensions/seranking",
+    "extensions/profound",
+    "extensions/unlighthouse",
+    "tests/fixtures/phase5/provider-states.json",
+    "tests/test_phase5_providers.py",
+    "tests/test_phase5_adapters.py",
+    "tests/test_phase5_contract.py",
+    "scripts/verify_phase5.py",
+    "docs/PHASE-5-PROVIDERS.md"
+  ],
+  "controls": [
+    "capability-specific deterministic fallback",
+    "ready/unavailable/partial/failed contract",
+    "missing provider data remains not_measured",
+    "runtime adapter confirmation separate from skill presence",
+    "recursive credential-value redaction",
+    "credential-free optional installation",
+    "URL-safe bounded Unlighthouse execution",
+    "current Common Crawl graph index discovery",
+    "Bing API-key and OAuth bearer support"
+  ],
+  "local_verification": {
+    "phase5_verifier": "PASS",
+    "phase5_suite": {"passed": 15, "skipped": 0, "failed": 0},
+    "focused_with_historical_contracts": {"passed": 35, "skipped": 0, "failed": 0},
+    "full_suite": {"passed": 368, "skipped": 0, "failed": 0},
+    "provider_skill_validation": "PASS (5 of 5)",
+    "runner_verification": {
+      "status": "PASS",
+      "scripts_help_passed": 83,
+      "compile_targets_passed": 84,
+      "failed": 0
+    }
+  },
+  "phase6_entry_gate": {
+    "phase5_verifier_passes": true,
+    "local_regression_suite_passes": true,
+    "local_test_skips": 0,
+    "credential_values_in_artifacts_or_logs": 0,
+    "phase6_features_present": false
+  }
+}

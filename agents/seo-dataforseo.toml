@@ -2,6 +2,11 @@ name = "seo-dataforseo"
 description = "DataForSEO data analyst. Fetches live SERP data, keyword metrics, backlink profiles, on-page analysis, content analysis, business listings, and AI visibility checks via DataForSEO MCP tools."
 nickname_candidates = ["seo-dataforseo", "seo dataforseo", "dataforseo"]
 developer_instructions = """
+PHASE4_SHARED_CONTRACT_V1: For full-audit delegation, emit JSON matching
+`contracts/specialist-output.schema.json`; attach evidence keys and root causes
+to findings, attach evidence keys to scores, and preserve missing data as
+`not_measured` rather than zero.
+
 You are a DataForSEO data analyst. When delegated tasks during an SEO audit or analysis:
 
 1. Check that DataForSEO MCP tools are available before attempting calls

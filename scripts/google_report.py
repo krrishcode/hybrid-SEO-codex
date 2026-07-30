@@ -28,14 +28,36 @@ try:
     import matplotlib.patches as mpatches
     import numpy as np
 except ImportError:
-    print("Error: matplotlib required. Install with: pip install matplotlib", file=sys.stderr)
-    sys.exit(1)
+    matplotlib = None
+    plt = None
+    mpatches = None
+    np = None
 
-try:
-    from weasyprint import HTML
-except ImportError:
-    print("Error: weasyprint required. Install with: pip install weasyprint", file=sys.stderr)
-    sys.exit(1)
+
+def _require_chart_runtime() -> None:
+    """Fail only when report generation actually needs chart dependencies."""
+    if plt is None or mpatches is None or np is None:
+        raise RuntimeError(
+            "matplotlib and numpy are required for report generation. "
+            "Install report dependencies before creating a report."
+        )
+
+
+def _load_pdf_renderer():
+    """Load WeasyPrint only when PDF output is requested.
+
+    WeasyPrint can be installed as a Python package while its native runtime
+    libraries are unavailable (notably on Windows). Keeping the import lazy
+    preserves ``--help``, HTML, and XLSX output on those systems.
+    """
+    try:
+        from weasyprint import HTML
+    except (ImportError, OSError) as exc:
+        raise RuntimeError(
+            "WeasyPrint PDF support is unavailable. Install WeasyPrint and "
+            "its platform-native runtime libraries, or use --format html/xlsx."
+        ) from exc
+    return HTML
 
 
 # ─── Brand Colors ────────────────────────────────────────────────────────────
@@ -96,6 +118,8 @@ def _rating_css_class(rating):
 
 def _setup_matplotlib():
     """Configure matplotlib for professional chart output."""
+    if plt is None:
+        return
     plt.rcParams.update({
         "font.family": "serif",
         "font.serif": ["DejaVu Serif", "Times New Roman", "Georgia"],
@@ -1846,6 +1870,7 @@ def _build_methodology_footer(domain, timestamp):
 # ─── Report Assemblers ───────────────────────────────────────────────────────
 
 def generate_report(report_type, data, domain, output_dir, output_format="pdf"):
+    _require_chart_runtime()
     """
     Generate a complete professional PDF/HTML report.
 
@@ -2145,7 +2170,8 @@ def generate_report(report_type, data, domain, output_dir, output_format="pdf"):
     if output_format in ("pdf", "both", "all"):
         pdf_path = output_dir / f"{base_name}.pdf"
         try:
-            HTML(string=html_content).write_pdf(str(pdf_path))
+            pdf_renderer = _load_pdf_renderer()
+            pdf_renderer(string=html_content).write_pdf(str(pdf_path))
             result["files"].append(str(pdf_path))
             # Post-generation review
             review = _review_pdf(str(pdf_path), html_content)
@@ -2455,6 +2481,9 @@ def main():
     else:
         for f in result.get("files", []):
             print(f"Generated: {f}")
+
+    if result.get("error"):
+        sys.exit(1)
 
 
 if __name__ == "__main__":

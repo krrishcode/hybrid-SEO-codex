@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "suite_id": "phase7-golden-v1",
+  "runs_per_case": 3,
+  "thresholds": {
+    "minimum_precision": 1.0,
+    "minimum_recall": 1.0,
+    "maximum_false_positive_rate": 0.0,
+    "minimum_expectation_coverage": 1.0,
+    "minimum_reproducibility": 1.0
+  },
+  "cases": [
+    {
+      "case_id": "known-ecommerce-defects",
+      "fixture": "tests/fixtures/phase4/multi-specialist-audit.json",
+      "expected_finding_titles": [
+        "Merchant return policy is missing",
+        "Raw page is indexable",
+        "Rendered page is not indexable",
+        "Primary content is shallow",
+        "Commercial intent is not addressed",
+        "Interactive controls lack names",
+        "One image lacks alternative text"
+      ],
+      "forbidden_finding_titles": ["Unsupported critical schema claim"],
+      "expected_health_status": "provisional",
+      "expected_contradictions": 1,
+      "expected_rejected_candidates": 1,
+      "negative_control_slots": 1
+    },
+    {
+      "case_id": "clean-site-control",
+      "fixture": "tests/fixtures/phase7/clean-control.json",
+      "expected_finding_titles": [],
+      "forbidden_finding_titles": [],
+      "expected_health_status": "final",
+      "expected_contradictions": 0,
+      "expected_rejected_candidates": 0,
+      "negative_control_slots": 7
+    },
+    {
+      "case_id": "missing-data-is-not-zero",
+      "fixture": "tests/fixtures/phase7/missing-data-control.json",
+      "expected_finding_titles": [],
+      "forbidden_finding_titles": [],
+      "expected_health_status": "insufficient_coverage",
+      "expected_contradictions": 0,
+      "expected_rejected_candidates": 0,
+      "negative_control_slots": 7
+    }
+  ]
+}

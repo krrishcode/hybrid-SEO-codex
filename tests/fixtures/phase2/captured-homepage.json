@@ -1,0 +1,117 @@
+{
+  "capture_version": "1.0",
+  "target": {
+    "url": "HTTPS://Example.COM:443/"
+  },
+  "evidence": [
+    {
+      "key": "raw-homepage",
+      "evidence_type": "http_response",
+      "state": "measured",
+      "source": {
+        "provider": "codex-fetch",
+        "method": "raw-http"
+      },
+      "target": {
+        "url": "https://example.com/"
+      },
+      "captured_at": "2026-07-31T00:00:00Z",
+      "payload": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "html": "<html><head><title>Example Domain</title></head><body>Example</body></html>"
+      }
+    },
+    {
+      "key": "rendered-homepage",
+      "evidence_type": "rendered_dom",
+      "state": "measured",
+      "source": {
+        "provider": "playwright",
+        "method": "chromium-dom"
+      },
+      "target": {
+        "url": "https://example.com"
+      },
+      "captured_at": "2026-07-31T00:00:02Z",
+      "payload": {
+        "title": "Example Domain",
+        "robots_indexable": false
+      }
+    },
+    {
+      "key": "gsc-unavailable",
+      "evidence_type": "provider_status",
+      "state": "not_measured",
+      "source": {
+        "provider": "google-search-console",
+        "method": "search-analytics-api",
+        "reason": "credentials unavailable in offline fixture"
+      },
+      "target": {
+        "domain": "example.com"
+      },
+      "payload": null
+    }
+  ],
+  "finding_candidates": [
+    {
+      "rule_id": "technical.indexability.raw",
+      "category": "technical",
+      "title": "Raw response indicates indexability",
+      "description": "The captured HTTP response contains no noindex signal.",
+      "severity": "high",
+      "confidence": 0.91,
+      "evidence_keys": ["raw-homepage"],
+      "assertion": {
+        "subject": "https://example.com/",
+        "predicate": "robots_indexable",
+        "value": true
+      }
+    },
+    {
+      "rule_id": "technical.indexability.raw",
+      "category": "technical",
+      "title": "Indexability confirmed in raw capture",
+      "description": "A duplicate analyzer candidate for the same root assertion.",
+      "severity": "high",
+      "confidence": 0.9,
+      "evidence_keys": ["rendered-homepage"],
+      "assertion": {
+        "subject": "https://example.com/",
+        "predicate": "robots_indexable",
+        "value": true
+      }
+    },
+    {
+      "rule_id": "technical.indexability.rendered",
+      "category": "technical",
+      "title": "Rendered capture indicates noindex",
+      "description": "The rendered fixture reports an opposing indexability value.",
+      "severity": "high",
+      "confidence": 0.9,
+      "evidence_keys": ["rendered-homepage"],
+      "assertion": {
+        "subject": "https://example.com/",
+        "predicate": "robots_indexable",
+        "value": false
+      }
+    },
+    {
+      "rule_id": "coverage.gsc",
+      "category": "coverage",
+      "title": "Search Console was not measured",
+      "description": "The provider is unavailable; no traffic or indexation value is inferred.",
+      "severity": "info",
+      "confidence": 0,
+      "evidence_keys": ["gsc-unavailable"],
+      "assertion": {
+        "subject": "provider:google-search-console",
+        "predicate": "measurement_state",
+        "value": "not_measured"
+      }
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0",
+  "phase": 3,
+  "source_commit": "09d37c7b66ed3ca9c6efbdb765a805a6c76a8f01",
+  "capabilities": [
+    {
+      "id": "content-quality",
+      "category": "content",
+      "source_file": "scripts/content_quality.py",
+      "codex_path": "scripts/content_quality.py",
+      "runner": "scripts/content_quality.py",
+      "json_output": "--json",
+      "evidence_type": "manual",
+      "networked": false,
+      "target_skills": ["seo-content", "seo-content-brief"],
+      "tests": ["tests/test_content_quality.py"],
+      "inclusion_reason": "Adds conservative QRG-aligned quality signals without claiming AI authorship."
+    },
+    {
+      "id": "content-humanize",
+      "category": "content",
+      "source_file": "scripts/content_humanize.py",
+      "codex_path": "scripts/content_humanize.py",
+      "runner": "scripts/content_humanize.py",
+      "json_output": "--json",
+      "evidence_type": "manual",
+      "networked": false,
+      "target_skills": ["seo-content", "seo-content-brief"],
+      "tests": ["tests/test_content_quality.py"],
+      "inclusion_reason": "Produces reviewable suggestions instead of destructive automatic rewriting."
+    },
+    {
+      "id": "content-verify",
+      "category": "content",
+      "source_file": "scripts/content_verify.py",
+      "codex_path": "scripts/content_verify.py",
+      "runner": "scripts/content_verify.py",
+      "json_output": "--json",
+      "evidence_type": "manual",
+      "networked": false,
+      "target_skills": ["seo-content", "seo-content-brief"],
+      "tests": ["tests/test_content_quality.py"],
+      "inclusion_reason": "Detects citation gaps around verifiable claims while avoiding unsupported fact-check verdicts."
+    },
+    {
+      "id": "content-brief",
+      "category": "content",
+      "source_file": "skills/seo-content-brief/SKILL.md",
+      "codex_path": "skills/seo-content-brief/SKILL.md",
+      "runner": null,
+      "json_output": "documented-agent-json-contract",
+      "evidence_type": "serp",
+      "networked": false,
+      "target_skills": ["seo-content-brief"],
+      "tests": ["tests/test_phase3_contract.py"],
+      "inclusion_reason": "Adds a relevance-gated, evidence-aware brief workflow for new and existing pages."
+    },
+    {
+      "id": "schema-generate",
+      "category": "schema",
+      "source_file": "scripts/schema_generate.py",
+      "codex_path": "scripts/schema_generate.py",
+      "runner": "scripts/schema_generate.py",
+      "json_output": "stdout-default",
+      "evidence_type": "structured_data",
+      "networked": false,
+      "target_skills": ["seo-schema"],
+      "tests": ["tests/test_schema_v2.py"],
+      "inclusion_reason": "Generates modern high-value JSON-LD types with deterministic output."
+    },
+    {
+      "id": "schema-ecommerce-validate",
+      "category": "schema",
+      "source_file": "scripts/schema_ecommerce_validate.py",
+      "codex_path": "scripts/schema_ecommerce_validate.py",
+      "runner": "scripts/schema_ecommerce_validate.py",
+      "json_output": "--json",
+      "evidence_type": "structured_data",
+      "networked": false,
+      "target_skills": ["seo-schema", "seo-ecommerce"],
+      "tests": ["tests/test_schema_v2.py"],
+      "inclusion_reason": "Validates commerce properties and return-policy coverage beyond generic schema syntax."
+    },
+    {
+      "id": "preload-check",
+      "category": "technical",
+      "source_file": "scripts/preload_check.py",
+      "codex_path": "scripts/preload_check.py",
+      "runner": "scripts/preload_check.py",
+      "json_output": "--json",
+      "evidence_type": "http_response",
+      "networked": true,
+      "target_skills": ["seo-technical", "seo-performance"],
+      "tests": ["tests/test_technical_depth.py"],
+      "inclusion_reason": "Audits Speculation Rules, bfcache constraints, and LCP resource hints through safe acquisition."
+    },
+    {
+      "id": "lcp-subparts",
+      "category": "performance",
+      "source_file": "scripts/lcp_subparts.py",
+      "codex_path": "scripts/lcp_subparts.py",
+      "runner": "scripts/lcp_subparts.py",
+      "json_output": "--json",
+      "evidence_type": "performance",
+      "networked": true,
+      "target_skills": ["seo-performance", "seo-google"],
+      "tests": ["tests/test_technical_depth.py"],
+      "inclusion_reason": "Breaks LCP into actionable field-data subparts and uses header-based credential transport."
+    },
+    {
+      "id": "indexnow-submit",
+      "category": "technical",
+      "source_file": "scripts/indexnow_submit.py",
+      "codex_path": "scripts/indexnow_submit.py",
+      "runner": "scripts/indexnow_submit.py",
+      "json_output": "--json",
+      "evidence_type": "http_response",
+      "networked": true,
+      "target_skills": ["seo-technical"],
+      "tests": ["tests/test_technical_depth.py"],
+      "inclusion_reason": "Adds bounded non-Google URL notification with host, key, batch, and SSRF validation."
+    },
+    {
+      "id": "parasite-risk",
+      "category": "content",
+      "source_file": "scripts/parasite_risk.py",
+      "codex_path": "scripts/parasite_risk.py",
+      "runner": "scripts/parasite_risk.py",
+      "json_output": "--json",
+      "evidence_type": "http_response",
+      "networked": true,
+      "target_skills": ["seo-content", "seo-technical"],
+      "tests": ["tests/test_parasite_risk_and_extensions.py"],
+      "inclusion_reason": "Surfaces section-level third-party and affiliate drift as risk indicators, not penalties."
+    },
+    {
+      "id": "agent-ux",
+      "category": "technical",
+      "source_file": "scripts/agent_ux_check.py",
+      "codex_path": "scripts/agent_ux_check.py",
+      "runner": "scripts/agent_ux_check.py",
+      "json_output": "--json",
+      "evidence_type": "rendered_dom",
+      "networked": true,
+      "target_skills": ["seo-technical", "seo-geo"],
+      "tests": ["tests/test_phase_j_executable.py"],
+      "inclusion_reason": "Evaluates semantic controls and accessibility-tree usability for browser agents."
+    },
+    {
+      "id": "ucp-check",
+      "category": "ecommerce",
+      "source_file": "scripts/ucp_check.py",
+      "codex_path": "scripts/ucp_check.py",
+      "runner": "scripts/ucp_check.py",
+      "json_output": "--json",
+      "evidence_type": "http_response",
+      "networked": true,
+      "target_skills": ["seo-ecommerce"],
+      "tests": ["tests/test_phase_j_executable.py"],
+      "inclusion_reason": "Audits both legacy drafts and the current nested UCP discovery profile without making adoption a ranking gate."
+    },
+    {
+      "id": "iptc-ai-label",
+      "category": "images",
+      "source_file": "scripts/iptc_ai_label.py",
+      "codex_path": "scripts/iptc_ai_label.py",
+      "runner": "scripts/iptc_ai_label.py",
+      "json_output": "--json",
+      "evidence_type": "manual",
+      "networked": false,
+      "target_skills": ["seo-images", "seo-ecommerce"],
+      "tests": ["tests/test_phase_j_executable.py"],
+      "inclusion_reason": "Audits and explicitly injects IPTC DigitalSourceType labels required for generative-AI product imagery."
+    },
+    {
+      "id": "gbp-deprecation-lint",
+      "category": "local",
+      "source_file": "scripts/gbp_deprecation_lint.py",
+      "codex_path": "scripts/gbp_deprecation_lint.py",
+      "runner": "scripts/gbp_deprecation_lint.py",
+      "json_output": "--json",
+      "evidence_type": "manual",
+      "networked": true,
+      "target_skills": ["seo-local"],
+      "tests": ["tests/test_gbp_lint_and_polish.py"],
+      "inclusion_reason": "Prevents recommendations for retired GBP chat and obsolete local-profile features."
+    },
+    {
+      "id": "seo-updates",
+      "category": "reference",
+      "source_file": "scripts/seo_updates.py",
+      "codex_path": "scripts/seo_updates.py",
+      "runner": "scripts/seo_updates.py",
+      "json_output": "--json",
+      "evidence_type": "manual",
+      "networked": false,
+      "target_skills": ["seo", "seo-schema", "seo-technical"],
+      "tests": ["tests/test_content_quality.py"],
+      "inclusion_reason": "Makes reviewed dated SEO changes queryable instead of relying on model memory."
+    }
+  ],
+  "excluded": [
+    {
+      "item": "Unlighthouse and vendor extensions",
+      "reason": "Provider adapters belong to Phase 5."
+    },
+    {
+      "item": "llms.txt secondary-source evidence bundle",
+      "reason": "Excluded until primary-source claims and measurement boundaries can be verified."
+    },
+    {
+      "item": "refuter and multi-specialist orchestration",
+      "reason": "Adversarial synthesis belongs to Phase 4."
+    }
+  ]
+}

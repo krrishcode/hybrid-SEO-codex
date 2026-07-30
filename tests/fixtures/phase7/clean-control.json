@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "target": {"url": "https://clean.example.com/"},
+  "context": {
+    "business_type": "other",
+    "flags": {
+      "google_credentials": false,
+      "backlink_credentials": false,
+      "content_strategy": false,
+      "drift_baseline": false
+    }
+  },
+  "specialists": [
+    {
+      "schema_version": "1.0",
+      "specialist": "seo-audit",
+      "state": "complete",
+      "target": {"url": "https://clean.example.com/"},
+      "categories": ["technical", "content", "on_page", "schema", "performance", "geo", "images"],
+      "evidence": [
+        {
+          "key": "clean-control",
+          "evidence_type": "manual",
+          "state": "measured",
+          "source": {"provider": "phase7-benchmark", "method": "reviewed-clean-control"},
+          "target": {"url": "https://clean.example.com/"},
+          "payload": {"reviewed": true, "known_findings": 0}
+        }
+      ],
+      "finding_candidates": [],
+      "category_scores": [
+        {"category": "technical", "score": 96, "evidence_keys": ["clean-control"]},
+        {"category": "content", "score": 96, "evidence_keys": ["clean-control"]},
+        {"category": "on_page", "score": 96, "evidence_keys": ["clean-control"]},
+        {"category": "schema", "score": 96, "evidence_keys": ["clean-control"]},
+        {"category": "performance", "score": 96, "evidence_keys": ["clean-control"]},
+        {"category": "geo", "score": 96, "evidence_keys": ["clean-control"]},
+        {"category": "images", "score": 96, "evidence_keys": ["clean-control"]}
+      ],
+      "limitations": []
+    }
+  ]
+}

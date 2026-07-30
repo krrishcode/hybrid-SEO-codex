@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0",
+  "target": {"url": "https://shop.example.com/"},
+  "context": {
+    "business_type": "ecommerce",
+    "flags": {
+      "google_credentials": false,
+      "backlink_credentials": false,
+      "content_strategy": true,
+      "drift_baseline": false
+    }
+  },
+  "specialists": [
+    {
+      "schema_version": "1.0",
+      "specialist": "seo-technical",
+      "state": "complete",
+      "target": {"url": "https://shop.example.com/"},
+      "categories": ["technical"],
+      "evidence": [
+        {
+          "key": "raw-indexability",
+          "evidence_type": "http_response",
+          "state": "measured",
+          "source": {"provider": "codex-fetch", "method": "raw-http"},
+          "target": {"url": "https://shop.example.com/"},
+          "payload": {"status": 200, "robots_indexable": true}
+        },
+        {
+          "key": "rendered-indexability",
+          "evidence_type": "rendered_dom",
+          "state": "measured",
+          "source": {"provider": "playwright", "method": "chromium-dom"},
+          "target": {"url": "https://shop.example.com/"},
+          "payload": {"robots_indexable": false}
+        }
+      ],
+      "finding_candidates": [
+        {
+          "rule_id": "technical.indexability.raw",
+          "category": "technical",
+          "root_cause": "indexability-conflict",
+          "title": "Raw page is indexable",
+          "description": "The raw response exposes no noindex directive.",
+          "severity": "high",
+          "confidence": 0.91,
+          "evidence_keys": ["raw-indexability"],
+          "assertion": {"subject": "https://shop.example.com/", "predicate": "robots_indexable", "value": true}
+        },
+        {
+          "rule_id": "technical.indexability.rendered",
+          "category": "technical",
+          "root_cause": "indexability-conflict",
+          "title": "Rendered page is not indexable",
+          "description": "The rendered DOM exposes a noindex state.",
+          "severity": "high",
+          "confidence": 0.9,
+          "evidence_keys": ["rendered-indexability"],
+          "assertion": {"subject": "https://shop.example.com/", "predicate": "robots_indexable", "value": false}
+        }
+      ],
+      "category_scores": [
+        {"category": "technical", "score": 65, "evidence_keys": ["raw-indexability", "rendered-indexability"]}
+      ],
+      "limitations": []
+    },
+    {
+      "schema_version": "1.0",
+      "specialist": "seo-content",
+      "state": "complete",
+      "target": {"url": "https://shop.example.com/"},
+      "categories": ["content"],
+      "evidence": [
+        {
+          "key": "main-content",
+          "evidence_type": "http_response",
+          "state": "measured",
+          "source": {"provider": "codex-fetch", "method": "content-extraction"},
+          "target": {"url": "https://shop.example.com/"},
+          "payload": {"word_count": 180, "unique_sections": 2}
+        }
+      ],
+      "finding_candidates": [
+        {
+          "rule_id": "content.primary-depth",
+          "category": "content",
+          "root_cause": "weak-primary-content",
+          "title": "Primary content is shallow",
+          "description": "The measured main content does not cover the product category in depth.",
+          "severity": "medium",
+          "confidence": 0.78,
+          "evidence_keys": ["main-content"],
+          "assertion": {"subject": "https://shop.example.com/", "predicate": "content_depth", "value": "thin"}
+        }
+      ],
+      "category_scores": [
+        {"category": "content", "score": 82, "evidence_keys": ["main-content"]}
+      ],
+      "limitations": []
+    },
+    {
+      "schema_version": "1.0",
+      "specialist": "seo-sxo",
+      "state": "complete",
+      "target": {"url": "https://shop.example.com/"},
+      "categories": ["on_page", "content"],
+      "evidence": [
+        {
+          "key": "rendered-content",
+          "evidence_type": "rendered_dom",
+          "state": "measured",
+          "source": {"provider": "playwright", "method": "content-dom"},
+          "target": {"url": "https://shop.example.com/"},
+          "payload": {"word_count": 180, "commercial_sections": 0}
+        }
+      ],
+      "finding_candidates": [
+        {
+          "rule_id": "content.primary-depth",
+          "category": "content",
+          "root_cause": "weak-primary-content",
+          "title": "Rendered primary content is shallow",
+          "description": "The rendered page confirms limited topic depth.",
+          "severity": "medium",
+          "confidence": 0.8,
+          "evidence_keys": ["rendered-content"],
+          "assertion": {"subject": "https://shop.example.com/", "predicate": "content_depth", "value": "thin"}
+        },
+        {
+          "rule_id": "sxo.intent.coverage",
+          "category": "on_page",
+          "root_cause": "weak-primary-content",
+          "title": "Commercial intent is not addressed",
+          "description": "The rendered content lacks comparison and purchase-decision sections.",
+          "severity": "medium",
+          "confidence": 0.76,
+          "evidence_keys": ["rendered-content"],
+          "assertion": {"subject": "https://shop.example.com/", "predicate": "commercial_intent_coverage", "value": "missing"}
+        }
+      ],
+      "category_scores": [
+        {"category": "on_page", "score": 80, "evidence_keys": ["rendered-content"]}
+      ],
+      "limitations": ["SERP intent was not measured; only page-side intent coverage was assessed"]
+    },
+    {
+      "schema_version": "1.0",
+      "specialist": "seo-schema",
+      "state": "complete",
+      "target": {"url": "https://shop.example.com/"},
+      "categories": ["schema"],
+      "evidence": [
+        {
+          "key": "product-jsonld",
+          "evidence_type": "structured_data",
+          "state": "measured",
+          "source": {"provider": "hybrid-codex-seo", "method": "schema-ecommerce-validate"},
+          "target": {"url": "https://shop.example.com/"},
+          "payload": {"product": true, "hasMerchantReturnPolicy": false}
+        }
+      ],
+      "finding_candidates": [
+        {
+          "rule_id": "schema.product.return-policy",
+          "category": "schema",
+          "root_cause": "incomplete-commerce-data",
+          "title": "Merchant return policy is missing",
+          "description": "Measured Product markup does not expose a merchant return policy.",
+          "severity": "high",
+          "confidence": 0.9,
+          "evidence_keys": ["product-jsonld"],
+          "assertion": {"subject": "https://shop.example.com/", "predicate": "has_merchant_return_policy", "value": false}
+        },
+        {
+          "rule_id": "schema.product.critical-example",
+          "category": "schema",
+          "root_cause": "incomplete-commerce-data",
+          "title": "Unsupported critical schema claim",
+          "description": "This fixture candidate intentionally lacks two independent sources.",
+          "severity": "critical",
+          "confidence": 0.96,
+          "evidence_keys": ["product-jsonld"],
+          "assertion": {"subject": "https://shop.example.com/", "predicate": "commerce_visibility_blocked", "value": true}
+        }
+      ],
+      "category_scores": [
+        {"category": "schema", "score": 88, "evidence_keys": ["product-jsonld"]}
+      ],
+      "limitations": []
+    },
+    {
+      "schema_version": "1.0",
+      "specialist": "seo-geo",
+      "state": "complete",
+      "target": {"url": "https://shop.example.com/"},
+      "categories": ["geo"],
+      "evidence": [
+        {
+          "key": "agent-tree",
+          "evidence_type": "rendered_dom",
+          "state": "measured",
+          "source": {"provider": "playwright", "method": "accessibility-tree"},
+          "target": {"url": "https://shop.example.com/"},
+          "payload": {"unnamed_interactive": 2}
+        }
+      ],
+      "finding_candidates": [
+        {
+          "rule_id": "geo.agent-ux.labels",
+          "category": "geo",
+          "root_cause": "agent-operability",
+          "title": "Interactive controls lack names",
+          "description": "The accessibility tree contains unnamed interactive controls.",
+          "severity": "low",
+          "confidence": 0.72,
+          "evidence_keys": ["agent-tree"],
+          "assertion": {"subject": "https://shop.example.com/", "predicate": "unnamed_interactive_count", "value": 2}
+        }
+      ],
+      "category_scores": [
+        {"category": "geo", "score": 75, "evidence_keys": ["agent-tree"]}
+      ],
+      "limitations": ["Agent operability does not prove ranking or citation impact"]
+    },
+    {
+      "schema_version": "1.0",
+      "specialist": "seo-images",
+      "state": "complete",
+      "target": {"url": "https://shop.example.com/"},
+      "categories": ["images"],
+      "evidence": [
+        {
+          "key": "image-audit",
+          "evidence_type": "visual",
+          "state": "measured",
+          "source": {"provider": "hybrid-codex-seo", "method": "image-audit"},
+          "target": {"url": "https://shop.example.com/"},
+          "payload": {"missing_alt": 1, "total": 12}
+        }
+      ],
+      "finding_candidates": [
+        {
+          "rule_id": "images.alt.missing",
+          "category": "images",
+          "root_cause": "image-delivery",
+          "title": "One image lacks alternative text",
+          "description": "The visual audit found one image without alternative text.",
+          "severity": "low",
+          "confidence": 0.88,
+          "evidence_keys": ["image-audit"],
+          "assertion": {"subject": "https://shop.example.com/", "predicate": "missing_alt_count", "value": 1}
+        }
+      ],
+      "category_scores": [
+        {"category": "images", "score": 90, "evidence_keys": ["image-audit"]}
+      ],
+      "limitations": []
+    },
+    {
+      "schema_version": "1.0",
+      "specialist": "seo-performance",
+      "state": "not_measured",
+      "target": {"url": "https://shop.example.com/"},
+      "categories": ["performance"],
+      "evidence": [
+        {
+          "key": "crux-unavailable",
+          "evidence_type": "provider_status",
+          "state": "not_measured",
+          "source": {"provider": "crux", "method": "query-record", "reason": "API key unavailable in offline fixture"},
+          "target": {"url": "https://shop.example.com/"},
+          "payload": null
+        }
+      ],
+      "finding_candidates": [],
+      "category_scores": [],
+      "limitations": ["CrUX was not measured"]
+    }
+  ]
+}

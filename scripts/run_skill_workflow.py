@@ -219,7 +219,7 @@ def run_specialist(skill: str, target: str, output_root: Path | None = None) -> 
         return write_specialist_artifacts(skill, target, result, output_dir, "IMAGES-AUDIT-REPORT.md", report, page_cache / "images.json")
 
     if skill == "seo-sitemap":
-        result = analyze_sitemap(target, timeout=20, check_limit=500)
+        result = analyze_sitemap(target, timeout=20, check_limit=100)
         summary = [
             f"Sitemaps discovered: {len(result.get('sitemap_urls', []))}",
             f"Indexed candidates: {result.get('coverage_summary', {}).get('indexed_candidates', 0)}",

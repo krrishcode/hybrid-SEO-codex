@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "phase": 7,
+  "name": "Benchmarks, release and maintenance",
+  "status": "implementation-complete",
+  "completed_at": "2026-07-31",
+  "source": {
+    "strategy": "locked-hybrid-release-candidate",
+    "codex_commit": "97c59bcdac3c9538bf0e3ae456c1e73aa387f85a",
+    "claude_commit": "09d37c7b66ed3ca9c6efbdb765a805a6c76a8f01"
+  },
+  "deliverables": [
+    "planning/benchmark-suite.json",
+    "planning/upstream-lag-policy.json",
+    "planning/upstream-status.json",
+    "planning/known-defects.json",
+    "planning/final-comparison.json",
+    "planning/release-public-key.pem",
+    "planning/release-manifest.json",
+    "scripts/benchmark_suite.py",
+    "scripts/upstream_lag.py",
+    "scripts/release_integrity.py",
+    "scripts/verify_phase7.py",
+    "tests/fixtures/phase7/clean-control.json",
+    "tests/fixtures/phase7/missing-data-control.json",
+    "tests/test_phase7_benchmarks.py",
+    "tests/test_phase7_release.py",
+    "tests/test_phase7_contract.py",
+    "docs/PHASE-7-RELEASE.md",
+    "docs/CLAUDE-VS-HYBRID-EVIDENCE.md",
+    ".github/workflows/upstream-lag.yml"
+  ],
+  "benchmark": {
+    "suite_id": "phase7-golden-v1",
+    "cases": 3,
+    "runs_per_case": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_positive_rate": 0.0,
+    "expectation_coverage": 1.0,
+    "reproducibility": 1.0
+  },
+  "defect_gate": {
+    "critical_open": 0,
+    "high_open": 0,
+    "critical_waived": 0,
+    "high_waived": 0
+  },
+  "local_verification": {
+    "phase7_verifier": "PASS",
+    "phase7_suite": {"passed": 12, "skipped": 0, "failed": 0},
+    "pre_signature_regression": {"passed": 385, "deselected": 4, "failed": 0},
+    "full_suite": {"passed": 390, "skipped": 0, "failed": 0},
+    "all_phase_verifiers": "PASS",
+    "runner_verification": {
+      "status": "PASS",
+      "scripts_help_passed": 92,
+      "compile_targets_passed": 93,
+      "failed": 0
+    },
+    "signed_release_integrity": "PASS"
+  },
+  "release_gate": {
+    "benchmark_thresholds_pass": true,
+    "critical_high_defect_gate_pass": true,
+    "locked_upstreams_current": true,
+    "signed_manifest_verifies": true,
+    "release_hash_mode": "sha256-canonical-text-lf-v1",
+    "release_reproducible_from_locked_inputs": true
+  }
+}

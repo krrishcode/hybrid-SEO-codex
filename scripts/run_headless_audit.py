@@ -572,9 +572,18 @@ def synthesize_report_sections(
         return None
 
 
-def run_audit(target: str, timeout: int = 20, premium_report: str = "auto", data_only: bool = False) -> dict[str, Any]:
+def run_audit(
+    target: str,
+    timeout: int = 20,
+    premium_report: str = "auto",
+    data_only: bool = False,
+    max_pages: int = 200,
+) -> dict[str, Any]:
     """Execute the deterministic full-audit pipeline."""
-    return run_audit_with_output_root(target, timeout=timeout, premium_report=premium_report, output_root=None, data_only=data_only)
+    return run_audit_with_output_root(
+        target, timeout=timeout, premium_report=premium_report, output_root=None,
+        data_only=data_only, max_pages=max_pages,
+    )
 
 
 def run_audit_with_output_root(
@@ -583,8 +592,18 @@ def run_audit_with_output_root(
     premium_report: str = "auto",
     output_root: Path | None = None,
     data_only: bool = False,
+    max_pages: int = 200,
 ) -> dict[str, Any]:
     """Execute the deterministic full-audit pipeline with an optional output root override."""
+    from runtime_limits import bounded_int
+
+    timeout = bounded_int(
+        timeout, section="audit", minimum_key="minimum_timeout_seconds",
+        maximum_key="maximum_timeout_seconds",
+    )
+    max_pages = bounded_int(
+        max_pages, section="audit", minimum_key=None, maximum_key="hard_max_pages",
+    )
     verification = verify_environment(target=target)
     normalized = validate_public_url(target)
     site_root = normalize_site_root(normalized)
@@ -627,7 +646,7 @@ def run_audit_with_output_root(
     screenshot_results = maybe_capture_screenshots(response.url, output_dir)
 
     # Crawl all sitemap page URLs to check sitewide metadata
-    crawl_rows = crawl_sample_rows(site_root, sitemap)
+    crawl_rows = crawl_sample_rows(site_root, sitemap, limit=max_pages)
     html_rows = [r for r in crawl_rows if r.get("status") == 200 and r.get("title_length", 0) > 0]
     long_titles = [r for r in html_rows if r["title_length"] > 60]
     long_meta = [r for r in html_rows if r["meta_description_length"] > 160]
@@ -771,6 +790,10 @@ def main() -> int:
     parser.add_argument("target", help="Target site URL or domain")
     parser.add_argument("--timeout", "-t", type=int, default=20, help="Request timeout in seconds")
     parser.add_argument(
+        "--max-pages", type=int, default=200,
+        help="Bound the sitemap crawl (default 200; hard maximum 500)",
+    )
+    parser.add_argument(
         "--premium-report",
         choices=["auto", "always", "never"],
         default="auto",
@@ -788,6 +811,7 @@ def main() -> int:
             premium_report=args.premium_report,
             output_root=Path(args.output_root).resolve() if args.output_root else None,
             data_only=args.data_only,
+            max_pages=args.max_pages,
         )
     except ValueError as exc:
         payload = {"ok": False, "target": args.target, "error": str(exc)}

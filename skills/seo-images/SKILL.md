@@ -17,6 +17,11 @@ metadata:
 ---
 
 # Image Optimization Analysis
+
+For AI-generated commerce images, audit IPTC DigitalSourceType with
+`python scripts/iptc_ai_label.py <path> --json`. Injection is a separate,
+explicit mutation; do not change image metadata during a read-only audit.
+Bind saved audit JSON through `scripts/specialist_evidence.py --capability iptc-ai-label`.
 ## Shared Data Cache
 
 **Step 0 -- Check shared data cache:**

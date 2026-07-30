@@ -15,6 +15,19 @@ metadata:
 ---
 
 # Technical SEO Audit
+
+## Phase-3 executable checks
+
+Run `preload_check.py`, `lcp_subparts.py`, `agent_ux_check.py`, and
+`parasite_risk.py` with `--json` when relevant. `indexnow_submit.py` changes
+external indexing state, so use it only when submission is explicitly in scope;
+verification-only mode is preferred for audits. All URL acquisition must remain
+behind Phase-1 URL safety. Normalize durable output with
+`specialist_evidence.py` and cite the returned evidence ID.
+
+References: `references/agent-friendly-pages.md` and the shared Phase-2 evidence
+contract. Treat bfcache, agent UX, and parasite findings as measured signals,
+not presumed ranking factors or penalties.
 ## Shared Data Cache
 
 **Step 0 -- Check shared data cache:**

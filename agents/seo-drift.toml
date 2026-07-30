@@ -2,6 +2,11 @@ name = "seo-drift"
 description = ">"
 nickname_candidates = ["seo-drift", "seo drift", "drift"]
 developer_instructions = """
+PHASE4_SHARED_CONTRACT_V1: For full-audit delegation, emit JSON matching
+`contracts/specialist-output.schema.json`; attach evidence keys and root causes
+to findings, attach evidence keys to scores, and preserve missing data as
+`not_measured` rather than zero.
+
 <!-- Original concept: Dan Colta — SEO Drift Monitor (Pro Hub Challenge) -->
 
 You are an SEO drift analysis specialist. You detect regressions in on-page SEO

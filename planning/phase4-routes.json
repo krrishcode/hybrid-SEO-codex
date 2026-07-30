@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "routes": [
+    {"agent": "seo-technical", "when": "always", "categories": ["technical"], "evidence_types": ["http_response", "rendered_dom", "robots", "sitemap"]},
+    {"agent": "seo-content", "when": "always", "categories": ["content"], "evidence_types": ["http_response", "rendered_dom", "manual"]},
+    {"agent": "seo-schema", "when": "always", "categories": ["schema"], "evidence_types": ["structured_data", "http_response"]},
+    {"agent": "seo-sitemap", "when": "always", "categories": ["technical"], "evidence_types": ["sitemap"]},
+    {"agent": "seo-performance", "when": "always", "categories": ["performance"], "evidence_types": ["performance"]},
+    {"agent": "seo-visual", "when": "always", "categories": ["images", "on_page"], "evidence_types": ["visual", "rendered_dom"]},
+    {"agent": "seo-images", "when": "always", "categories": ["images"], "evidence_types": ["visual", "http_response", "rendered_dom"]},
+    {"agent": "seo-geo", "when": "always", "categories": ["geo"], "evidence_types": ["http_response", "rendered_dom", "serp"]},
+    {"agent": "seo-sxo", "when": "always", "categories": ["on_page"], "evidence_types": ["serp", "http_response", "rendered_dom"]},
+    {"agent": "seo-local", "when": "business_type:local", "categories": ["on_page", "schema"], "evidence_types": ["http_response", "serp", "manual"]},
+    {"agent": "seo-ecommerce", "when": "business_type:ecommerce", "categories": ["content", "schema"], "evidence_types": ["structured_data", "http_response"]},
+    {"agent": "seo-google", "when": "flag:google_credentials", "categories": ["performance", "technical"], "evidence_types": ["search_console", "performance"]},
+    {"agent": "seo-backlinks", "when": "flag:backlink_credentials", "categories": ["content"], "evidence_types": ["backlink"]},
+    {"agent": "seo-cluster", "when": "flag:content_strategy", "categories": ["content", "on_page"], "evidence_types": ["serp"]},
+    {"agent": "seo-drift", "when": "flag:drift_baseline", "categories": ["technical", "content"], "evidence_types": ["manual", "http_response"]},
+    {"agent": "seo-refuter", "when": "post_synthesis", "categories": ["quality_control"], "evidence_types": []}
+  ],
+  "health_weights": {
+    "technical": 22,
+    "content": 23,
+    "on_page": 20,
+    "schema": 10,
+    "performance": 10,
+    "geo": 10,
+    "images": 5
+  },
+  "minimum_reportable_coverage": 0.6
+}

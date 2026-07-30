@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "locked_claude_commit": "09d37c7b66ed3ca9c6efbdb765a805a6c76a8f01",
+    "locked_codex_commit": "97c59bcdac3c9538bf0e3ae456c1e73aa387f85a",
+    "official_docs_verified_at": "2026-07-31"
+  },
+  "providers": [
+    {
+      "id": "google",
+      "adapter": {"kind": "script", "path": "scripts/google_report.py"},
+      "credentials_any": [["GOOGLE_API_KEY"], ["GOOGLE_APPLICATION_CREDENTIALS"], ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"]],
+      "capability_credentials": {
+        "search.performance": [["GOOGLE_APPLICATION_CREDENTIALS"], ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"]],
+        "search.indexing": [["GOOGLE_APPLICATION_CREDENTIALS"], ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"]],
+        "performance.field": [["GOOGLE_API_KEY"]],
+        "performance.lab": [["GOOGLE_API_KEY"]]
+      },
+      "capabilities": ["search.performance", "search.indexing", "performance.field", "performance.lab"],
+      "docs": "https://developers.google.com/webmaster-tools/v1/how-tos/authorizing"
+    },
+    {
+      "id": "dataforseo",
+      "adapter": {"kind": "mcp", "skill": "skills/seo-dataforseo/SKILL.md", "session_marker": "CODEX_SEO_DATAFORSEO_TOOLS_AVAILABLE"},
+      "credentials_any": [["DATAFORSEO_LOGIN", "DATAFORSEO_PASSWORD"], ["DATAFORSEO_USERNAME", "DATAFORSEO_PASSWORD"]],
+      "capabilities": ["serp.live", "keywords.research", "backlinks.metrics", "backlinks.verified-site", "ai.visibility"],
+      "docs": "https://docs.dataforseo.com/v3/auth/"
+    },
+    {
+      "id": "firecrawl",
+      "adapter": {"kind": "mcp", "skill": "skills/seo-firecrawl/SKILL.md", "session_marker": "CODEX_SEO_FIRECRAWL_TOOLS_AVAILABLE"},
+      "credentials_any": [["FIRECRAWL_API_KEY"]],
+      "capabilities": ["crawl.rendered"],
+      "docs": "https://docs.firecrawl.dev/api-reference/v2-introduction"
+    },
+    {
+      "id": "gemini-image",
+      "adapter": {"kind": "mcp", "skill": "skills/seo-image-gen/SKILL.md", "session_marker": "CODEX_SEO_GEMINI_IMAGE_TOOLS_AVAILABLE"},
+      "credentials_any": [["GOOGLE_AI_API_KEY"], ["GEMINI_API_KEY"]],
+      "capabilities": ["image.generate"],
+      "docs": "https://ai.google.dev/gemini-api/docs/image-generation"
+    },
+    {
+      "id": "ahrefs",
+      "adapter": {"kind": "mcp", "skill": "extensions/ahrefs/skills/seo-ahrefs/SKILL.md", "session_marker": "CODEX_SEO_AHREFS_TOOLS_AVAILABLE"},
+      "credentials_any": [["AHREFS_API_TOKEN"]],
+      "capabilities": ["serp.live", "keywords.research", "backlinks.metrics", "backlinks.verified-site", "ai.visibility"],
+      "docs": "https://docs.ahrefs.com/en/api/docs/introduction"
+    },
+    {
+      "id": "bing-webmaster",
+      "adapter": {"kind": "script", "path": "scripts/bing_webmaster.py"},
+      "credentials_any": [["BING_WEBMASTER_API_KEY"], ["BING_WEBMASTER_ACCESS_TOKEN"]],
+      "capabilities": ["search.performance", "search.indexing", "backlinks.verified-site"],
+      "docs": "https://learn.microsoft.com/en-us/bingwebmaster/getting-access"
+    },
+    {
+      "id": "seranking",
+      "adapter": {"kind": "extension", "skill": "extensions/seranking/skills/seo-seranking/SKILL.md", "session_marker": "CODEX_SEO_SERANKING_ADAPTER_AVAILABLE"},
+      "credentials_any": [["SERANKING_API_KEY"]],
+      "capabilities": ["serp.live", "keywords.research", "backlinks.metrics", "ai.visibility"],
+      "docs": "https://seranking.com/api/data/getting-started/"
+    },
+    {
+      "id": "profound",
+      "adapter": {"kind": "extension", "skill": "extensions/profound/skills/seo-profound/SKILL.md", "session_marker": "CODEX_SEO_PROFOUND_ADAPTER_AVAILABLE"},
+      "credentials_any": [["PROFOUND_API_KEY"]],
+      "capabilities": ["ai.visibility"],
+      "docs": "https://docs.tryprofound.com/api-reference/reports/query-visibility"
+    },
+    {
+      "id": "unlighthouse",
+      "adapter": {"kind": "script", "path": "scripts/unlighthouse_run.py", "executable": "npx", "minimum_node": "22.18.0"},
+      "credentials_any": [],
+      "capabilities": ["performance.lab-sitewide", "performance.lab"],
+      "docs": "https://unlighthouse.dev/guide/getting-started/installation"
+    },
+    {
+      "id": "moz",
+      "adapter": {"kind": "script", "path": "scripts/moz_api.py"},
+      "credentials_any": [["MOZ_API_KEY"]],
+      "capabilities": ["backlinks.metrics", "backlinks.verified-site"],
+      "docs": "https://moz.com/help/links-api"
+    },
+    {
+      "id": "commoncrawl",
+      "adapter": {"kind": "public", "path": "scripts/commoncrawl_graph.py"},
+      "credentials_any": [],
+      "capabilities": ["backlinks.metrics", "backlinks.verified-site"],
+      "docs": "https://commoncrawl.org/web-graphs"
+    }
+  ],
+  "fallback_order": {
+    "search.performance": ["google", "bing-webmaster"],
+    "search.indexing": ["google", "bing-webmaster"],
+    "performance.field": ["google"],
+    "performance.lab": ["unlighthouse", "google"],
+    "performance.lab-sitewide": ["unlighthouse"],
+    "crawl.rendered": ["firecrawl"],
+    "serp.live": ["dataforseo", "ahrefs", "seranking"],
+    "keywords.research": ["dataforseo", "ahrefs", "seranking"],
+    "backlinks.metrics": ["dataforseo", "ahrefs", "moz", "seranking", "commoncrawl"],
+    "backlinks.verified-site": ["bing-webmaster", "dataforseo", "ahrefs", "moz", "commoncrawl"],
+    "ai.visibility": ["profound", "dataforseo", "seranking", "ahrefs"],
+    "image.generate": ["gemini-image"]
+  }
+}

@@ -86,6 +86,7 @@ main() {
         seo-cluster
         seo-competitor-pages
         seo-content
+        seo-content-brief
         seo-dataforseo
         seo-drift
         seo-ecommerce
@@ -102,6 +103,7 @@ main() {
         seo-performance
         seo-plan
         seo-programmatic
+        seo-refuter
         seo-schema
         seo-sitemap
         seo-sxo
@@ -128,7 +130,20 @@ main() {
     mkdir -p "${SKILLS_ROOT}" "${AGENT_DIR}"
 
     TEMP_DIR="$(make_temp_dir)" || { echo "[ERROR] Unable to create a temporary directory."; exit 1; }
-    trap 'rm -rf "${TEMP_DIR}"' EXIT
+    DEPLOYED=0
+    INSTALL_COMPLETE=0
+    cleanup() {
+        local exit_code=$?
+        if [ "${DEPLOYED}" = "1" ] && [ "${INSTALL_COMPLETE}" != "1" ] && [ -f "${SKILL_DIR}/scripts/install_manager.py" ]; then
+            echo "[WARN] Installation did not complete; restoring the previous managed state."
+            "${PYTHON_BIN}" "${SKILL_DIR}/scripts/install_manager.py" rollback --codex-root "${CODEX_ROOT}" --json >/dev/null 2>&1 ||
+                "${PYTHON_BIN}" "${SKILL_DIR}/scripts/install_manager.py" uninstall --codex-root "${CODEX_ROOT}" --json >/dev/null 2>&1 ||
+                true
+        fi
+        rm -rf "${TEMP_DIR}"
+        return "${exit_code}"
+    }
+    trap cleanup EXIT
 
     echo "[INFO] Downloading Codex SEO (${REPO_REF})..."
     if ! git clone --depth 1 --branch "${REPO_REF}" "${REPO_URL}" "${TEMP_DIR}/codex-seo" 2>/dev/null; then
@@ -138,45 +153,21 @@ main() {
 
     INSTALLED_COMMIT="$(git -C "${TEMP_DIR}/codex-seo" rev-parse HEAD)"
 
-    echo "[INFO] Resetting existing Codex SEO install..."
-    for skill_name in "${SUITE_SKILL_DIRS[@]}"; do
-        rm -rf "${SKILLS_ROOT}/${skill_name}"
-    done
-    rm -f "${AGENT_DIR}/seo-"*.md "${AGENT_DIR}/seo-"*.toml 2>/dev/null || true
-
-    echo "[INFO] Installing skill files..."
-    if [ -d "${TEMP_DIR}/codex-seo/skills" ]; then
-        for skill_dir in "${TEMP_DIR}/codex-seo/skills"/*/; do
-            [ -d "${skill_dir}" ] || continue
-            skill_name="$(basename "${skill_dir}")"
-            target="${SKILLS_ROOT}/${skill_name}"
-            mkdir -p "${target}"
-            cp -r "${skill_dir}/." "${target}/"
-        done
+    echo "[INFO] Installing transactionally with file-integrity tracking..."
+    INSTALL_MANAGER="${TEMP_DIR}/codex-seo/scripts/install_manager.py"
+    INSTALL_JSON_FILE="${TEMP_DIR}/install-result.json"
+    if [ ! -f "${INSTALL_MANAGER}" ]; then
+        echo "[ERROR] Transactional install manager is missing from the selected release."
+        exit 1
     fi
-
-    for dir_name in scripts schema pdf hooks extensions; do
-        if [ -d "${TEMP_DIR}/codex-seo/${dir_name}" ]; then
-            mkdir -p "${SKILL_DIR}/${dir_name}"
-            cp -r "${TEMP_DIR}/codex-seo/${dir_name}/." "${SKILL_DIR}/${dir_name}/"
-        fi
-    done
-
-    for requirements_file in "${TEMP_DIR}/codex-seo"/requirements*.txt; do
-        [ -f "${requirements_file}" ] || continue
-        cp "${requirements_file}" "${SKILL_DIR}/$(basename "${requirements_file}")"
-    done
-
-    for doc_name in CHANGELOG.md README.md; do
-        if [ -f "${TEMP_DIR}/codex-seo/${doc_name}" ]; then
-            cp "${TEMP_DIR}/codex-seo/${doc_name}" "${SKILL_DIR}/${doc_name}"
-        fi
-    done
-
-    echo "[INFO] Installing agent profiles..."
-    if [ -d "${TEMP_DIR}/codex-seo/agents" ]; then
-        cp "${TEMP_DIR}/codex-seo/agents/"*.toml "${AGENT_DIR}/"
+    if ! "${PYTHON_BIN}" "${INSTALL_MANAGER}" install \
+        --source "${TEMP_DIR}/codex-seo" \
+        --codex-root "${CODEX_ROOT}" \
+        --json-output "${INSTALL_JSON_FILE}"; then
+        echo "[ERROR] Transactional deployment failed; the previous install was restored."
+        exit 1
     fi
+    DEPLOYED=1
 
     BOOTSTRAP_SCRIPT="${SKILL_DIR}/scripts/bootstrap_environment.py"
     if [ ! -f "${BOOTSTRAP_SCRIPT}" ]; then
@@ -228,6 +219,7 @@ main() {
         print_bootstrap_diagnostics "${BOOTSTRAP_JSON:-}"
         exit 1
     fi
+    INSTALL_COMPLETE=1
 
     FULL_READY="$(printf '%s' "${BOOTSTRAP_JSON}" | "${PYTHON_BIN}" -c 'import json, sys; print("1" if json.load(sys.stdin).get("full_ready") else "0")')"
     OPTIONAL_FAILED_GROUPS="$(printf '%s' "${BOOTSTRAP_JSON}" | "${PYTHON_BIN}" -c 'import json, sys; print(", ".join(json.load(sys.stdin).get("optional_failed_groups", [])))')"

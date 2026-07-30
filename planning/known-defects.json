@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "policy": "Critical and High defects must be resolved or explicitly waived with owner, reason, expiry, and compensating control.",
+  "defects": [
+    {
+      "defect_id": "baseline-windows-posix-mode-01",
+      "severity": "high",
+      "status": "resolved",
+      "summary": "POSIX 0600 permission expectations incorrectly failed on Windows ACL filesystems.",
+      "resolution": "Platform-aware readiness preserves POSIX mode enforcement and reports Windows ACL semantics separately.",
+      "evidence": [
+        "tests/test_demo_readiness.py::test_settings_check_is_sanitized",
+        "tests/test_demo_readiness.py::test_build_report_without_live_checks",
+        "planning/phase0-manifest.json"
+      ]
+    },
+    {
+      "defect_id": "phase1-windows-credential-skips-01",
+      "severity": "high",
+      "status": "resolved",
+      "summary": "Credential persistence tests skipped Windows instead of testing the actual ACL portability contract.",
+      "resolution": "Windows tests now execute private-creation, descriptor-close, persistence, overwrite, and load behavior without claiming POSIX mode-bit enforcement.",
+      "evidence": [
+        "docs/PHASE-1-SECURE-ACQUISITION.md",
+        "planning/phase1-manifest.json"
+      ]
+    },
+    {
+      "defect_id": "phase6-pdf-header-contrast-01",
+      "severity": "medium",
+      "status": "resolved",
+      "summary": "Initial Phase-6 PDF table headers had insufficient text contrast.",
+      "resolution": "Dedicated white table-header style and rendered-page visual QA were added.",
+      "evidence": [
+        "scripts/report_artifacts.py",
+        "tests/test_phase6_reports.py",
+        "planning/phase6-manifest.json"
+      ]
+    }
+  ],
+  "waivers": [],
+  "summary": {
+    "critical_open": 0,
+    "high_open": 0,
+    "critical_waived": 0,
+    "high_waived": 0
+  }
+}

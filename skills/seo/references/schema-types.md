@@ -1,5 +1,5 @@
-<!-- Updated: 2026-02-07 -->
-# Schema.org Types: Status & Recommendations (February 2026)
+<!-- Updated: 2026-07-31 -->
+# Schema.org Types: Status & Recommendations (July 2026)
 
 **Schema.org Version:** 29.4 (December 8, 2025)
 
@@ -43,17 +43,16 @@ Google's documentation explicitly recommends JSON-LD over Microdata and RDFa.
 
 ---
 
-## Restricted: Only for specific site types
+## Retired rich-result type
 
-| Type | Restriction | Since |
-|------|------------|-------|
-| FAQPage | Government and healthcare authority sites ONLY | August 2023 |
+| Type | Status | Since |
+|------|--------|-------|
+| FAQPage | Google rich results fully retired for all sites | May 7, 2026 |
 
-> Google severely limited FAQ rich results in August 2023. Only authoritative sources (government, health organizations) receive FAQ rich results.
->
-> **GEO nuance**: FAQPage schema still benefits AI/LLM citation visibility (ChatGPT, Perplexity, Google AI Overviews), even without Google rich results.
-> - **Existing FAQPage on commercial site**: Flag at Info priority, not Critical. Removal removes GEO citation upside.
-> - **Adding new FAQPage**: Not recommended for Google benefit; acceptable if AI search visibility is a priority.
+> The May 7, 2026 retirement supersedes the August 2023 government and
+> healthcare restriction. Do not promise ranking, rich-result, or AI-citation
+> benefits. Existing accurate markup can remain for non-Google consumers; use
+> `QAPage` only for genuine single-question community Q&A pages.
 
 ---
 

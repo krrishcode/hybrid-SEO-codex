@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "phase": 6,
+  "name": "Production packaging",
+  "status": "implementation-complete",
+  "completed_at": "2026-07-31",
+  "source": {
+    "strategy": "locked-hybrid-production-hardening",
+    "codex_commit": "97c59bcdac3c9538bf0e3ae456c1e73aa387f85a",
+    "claude_commit": "09d37c7b66ed3ca9c6efbdb765a805a6c76a8f01"
+  },
+  "deliverables": [
+    "scripts/install_manager.py",
+    "scripts/packaging_smoke.py",
+    "scripts/runtime_limits.py",
+    "scripts/report_artifacts.py",
+    "planning/performance-budgets.json",
+    "contracts/report-artifact-manifest.schema.json",
+    "tests/test_phase6_installation.py",
+    "tests/test_phase6_reports.py",
+    "scripts/verify_phase6.py",
+    "docs/PHASE-6-PRODUCTION.md"
+  ],
+  "controls": [
+    "transactional staged install with atomic ownership manifest",
+    "pre-install target backup and explicit rollback",
+    "manifest-only uninstall preserving unrelated user artifacts",
+    "SHA-256 verification of every installed file",
+    "read-only Claude migration detection without credential copying",
+    "one immutable rendering model for JSON HTML and paginated PDF",
+    "report artifact schema hash and content parity verification",
+    "checked-in crawl timeout route and report budgets",
+    "Windows Linux and macOS clean-install CI smoke"
+  ],
+  "local_verification": {
+    "phase6_verifier": "PASS",
+    "phase6_suite": {"passed": 9, "skipped": 0, "failed": 0},
+    "focused_with_historical_contracts": {"passed": 27, "skipped": 0, "failed": 0},
+    "full_suite": {"passed": 377, "skipped": 0, "failed": 0},
+    "packaging_smoke": "PASS",
+    "pdf_visual_qa": "PASS - 4 A4 pages inspected",
+    "runner_verification": {
+      "status": "PASS",
+      "scripts_help_passed": 88,
+      "compile_targets_passed": 89,
+      "failed": 0
+    }
+  },
+  "phase7_entry_gate": {
+    "phase6_verifier_passes": true,
+    "full_regression_suite_passes": true,
+    "local_test_skips": 0,
+    "cross_platform_ci_contract_present": true,
+    "phase7_features_present": false
+  }
+}

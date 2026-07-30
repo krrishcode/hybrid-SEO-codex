@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex-seo.local/contracts/provider-status.schema.json",
+  "title": "Codex SEO Provider Status",
+  "type": "object",
+  "required": ["schema_version", "states", "summary", "secrets_emitted"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "secrets_emitted": {"const": false},
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["provider", "state", "evidence_state", "adapter_kind", "capabilities", "missing_credentials", "reason"],
+        "properties": {
+          "provider": {"type": "string", "minLength": 1},
+          "state": {"enum": ["ready", "unavailable", "partial", "failed"]},
+          "evidence_state": {"enum": ["measured", "not_measured", "partial", "failed"]},
+          "adapter_kind": {"enum": ["script", "mcp", "extension", "public"]},
+          "capabilities": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "missing_credentials": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "reason": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["ready", "unavailable", "partial", "failed"],
+      "properties": {
+        "ready": {"type": "integer", "minimum": 0},
+        "unavailable": {"type": "integer", "minimum": 0},
+        "partial": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

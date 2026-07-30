@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex-seo.local/contracts/evidence.schema.json",
+  "title": "Hybrid Codex SEO normalized evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "evidence_id", "evidence_type", "state", "source", "target", "payload_sha256", "payload"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "evidence_id": {"type": "string", "pattern": "^ev_[a-f0-9]{64}$"},
+    "evidence_type": {
+      "enum": ["http_response", "rendered_dom", "robots", "sitemap", "structured_data", "performance", "search_console", "serp", "backlink", "visual", "manual", "provider_status"]
+    },
+    "state": {"enum": ["measured", "partial", "failed", "not_measured"]},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "method"],
+      "properties": {
+        "provider": {"type": "string", "minLength": 1},
+        "method": {"type": "string", "minLength": 1},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": {"type": "string", "format": "uri"},
+        "domain": {"type": "string", "minLength": 1}
+      },
+      "anyOf": [{"required": ["url"]}, {"required": ["domain"]}]
+    },
+    "captured_at": {"type": "string"},
+    "payload_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+    "payload": {}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"state": {"const": "not_measured"}}, "required": ["state"]},
+      "then": {
+        "properties": {"payload": {"type": "null"}, "payload_sha256": {"type": "null"}, "source": {"required": ["provider", "method", "reason"]}}
+      }
+    },
+    {
+      "if": {"properties": {"state": {"enum": ["measured", "partial"]}}, "required": ["state"]},
+      "then": {"properties": {"payload_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}
+    }
+  ]
+}

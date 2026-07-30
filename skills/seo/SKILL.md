@@ -19,8 +19,8 @@ Use the matching specialist skill directly when the request is narrow.
 **Scripts:** Located at the plugin root `scripts/` directory.
 
 Comprehensive SEO analysis across all industries (SaaS, local services,
-e-commerce, publishers, agencies). Orchestrates 26 specialized sub-skills and 24 Codex
-agent profiles, with optional MCP-backed extensions for DataForSEO, Firecrawl, and image generation.
+e-commerce, publishers, agencies). Orchestrates 28 core sub-skills and 26 Codex
+agent profiles, with five additional Phase-5 vendor skills and provider-neutral fallbacks.
 
 ## Shared Data Cache
 
@@ -50,6 +50,8 @@ Check these cache files when present:
 | `/seo images <url or optimize>` | Image SEO: on-page audit, SERP analysis, file optimization |
 | `/seo technical <url>` | Technical SEO audit (9 categories) |
 | `/seo content <url>` | E-E-A-T and content quality analysis |
+| `/seo content-brief <keyword or url>` | Evidence-aware new-page or improvement brief |
+| `/seo orchestrate <fixture.json>` | Synthesize specialist evidence with independent refutation |
 | `/seo geo <url>` | AI Overviews / Generative Engine Optimization |
 | `/seo plan <business-type>` | Strategic SEO planning |
 | `/seo programmatic [url\|plan]` | Programmatic SEO analysis and planning |
@@ -68,6 +70,12 @@ Check these cache files when present:
 | `/seo firecrawl [command] <url>` | Full-site crawling and site mapping (extension) |
 | `/seo dataforseo [command]` | Live SEO data via DataForSEO (extension) |
 | `/seo image-gen [use-case] <description>` | AI image generation for SEO assets (extension) |
+| `/seo providers [capability]` | Readiness, coverage, and deterministic provider selection |
+| `/seo ahrefs [command]` | Ahrefs API v3 data when the runtime adapter is ready |
+| `/seo bing [command]` | Bing Webmaster verified-site data and IndexNow |
+| `/seo seranking [command]` | SE Ranking API data when its adapter is ready |
+| `/seo profound [command]` | Profound AI-visibility reports when its adapter is ready |
+| `/seo unlighthouse <url>` | Bounded site-wide Lighthouse lab audit |
 | `/seo flow [stage] [url\|topic]` | FLOW framework: evidence-led prompts for Find, Leverage, Optimize, Win, or Local stages |
 
 ## Orchestration Logic
@@ -84,9 +92,12 @@ When the user invokes `/seo audit`, delegate to subagents in parallel:
 9. If e-commerce detected, also spawn seo-ecommerce agent
 10. If drift baseline exists for this URL (`python scripts/drift_history.py <url>`), also spawn seo-drift agent
 11. Always include seo-sxo in full audits (search experience applies to all sites)
-12. Collect results and generate unified report with SEO Health Score (0-100)
-13. Create prioritized action plan (Critical -> High -> Medium -> Low)
-14. **Offer PDF report**: "Generate a professional PDF report? Use `/seo google report full`"
+12. Require every selected agent to follow `contracts/specialist-output.schema.json`.
+13. Run `scripts/seo_orchestrate.py` to normalize evidence and merge exact duplicates.
+14. Run the mandatory `seo-refuter` decision pass; preserve unresolved contradictions.
+15. Group upheld actions by root cause and compute a coverage-aware health score.
+16. Create prioritized action plan (Critical -> High -> Medium -> Low).
+17. **Offer PDF report**: "Generate a professional PDF report? Use `/seo google report full`"
 
 For individual commands, load the relevant sub-skill directly.
 After any analysis command completes, offer to generate a PDF report via `scripts/google_report.py`.
@@ -107,7 +118,7 @@ Hard rules:
 - WARNING at 30+ location pages (enforce 60%+ unique content)
 - HARD STOP at 50+ location pages (require user justification)
 - Never recommend HowTo schema (deprecated Sept 2023)
-- FAQ schema for Google rich results: only government and healthcare sites (Aug 2023 restriction); existing FAQPage on commercial sites -> flag Info priority (not Critical), noting AI/LLM citation benefit; adding new FAQPage -> not recommended for Google benefit
+- FAQPage rich results were fully retired May 7, 2026. Do not promise ranking or AI-citation benefits; use QAPage only for genuine Q&A pages.
 - All Core Web Vitals references use INP, never FID
 
 ## Community Footer
@@ -194,40 +205,51 @@ Weighted aggregate of all categories:
 
 ## Sub-Skills
 
-This skill orchestrates 26 specialized sub-skills, including optional extension-backed workflows:
+This skill orchestrates 28 core sub-skills plus five optional Phase-5 provider skills:
 
 1. **seo-audit** -- Full website audit with parallel delegation
 2. **seo-page** -- Deep single-page analysis
 3. **seo-technical** -- Technical SEO (9 categories)
 4. **seo-content** -- E-E-A-T and content quality
-5. **seo-schema** -- Schema markup detection and generation
-6. **seo-images** -- Image optimization, SERP analysis, file optimization
-7. **seo-sitemap** -- Sitemap analysis and generation
-8. **seo-geo** -- AI Overviews / GEO optimization
-9. **seo-performance** -- Core Web Vitals and performance analysis
-10. **seo-visual** -- Screenshot, mobile, and above-the-fold UX analysis
-11. **seo-plan** -- Strategic planning with templates
-12. **seo-programmatic** -- Programmatic SEO analysis and planning
-13. **seo-competitor-pages** -- Competitor comparison page generation
-14. **seo-hreflang** -- Hreflang/i18n SEO audit, cultural profiles, content parity
-15. **seo-local** -- Local SEO (GBP, NAP, citations, reviews, local schema, multi-location)
-16. **seo-maps** -- Maps intelligence (geo-grid, GBP audit, reviews, competitor radius)
-17. **seo-google** -- Google SEO APIs (GSC, PageSpeed, CrUX, Indexing API, GA4)
-18. **seo-backlinks** -- Backlink profile analysis (free: Moz, Bing, CC; premium: DataForSEO)
-19. **seo-cluster** -- SERP-based semantic clustering
-20. **seo-sxo** -- Search Experience Optimization
-21. **seo-drift** -- SEO drift monitoring
-22. **seo-ecommerce** -- E-commerce SEO intelligence
-23. **seo-firecrawl** -- Full-site crawling and site mapping via Firecrawl MCP (extension)
-24. **seo-dataforseo** -- Live SEO data via DataForSEO MCP (extension)
-25. **seo-image-gen** -- AI image generation for SEO assets via Gemini (extension)
-26. **seo-flow** -- FLOW framework integration (Find -> Leverage -> Optimize -> Win, 41 AI prompts, CC BY 4.0)
+5. **seo-content-brief** -- Evidence-aware content briefs and outlines
+6. **seo-schema** -- Schema markup detection and generation
+7. **seo-images** -- Image optimization, SERP analysis, file optimization
+8. **seo-sitemap** -- Sitemap analysis and generation
+9. **seo-geo** -- AI Overviews / GEO optimization
+10. **seo-performance** -- Core Web Vitals and performance analysis
+11. **seo-visual** -- Screenshot, mobile, and above-the-fold UX analysis
+12. **seo-plan** -- Strategic planning with templates
+13. **seo-programmatic** -- Programmatic SEO analysis and planning
+14. **seo-competitor-pages** -- Competitor comparison page generation
+15. **seo-hreflang** -- Hreflang/i18n SEO audit, cultural profiles, content parity
+16. **seo-local** -- Local SEO (GBP, NAP, citations, reviews, local schema, multi-location)
+17. **seo-maps** -- Maps intelligence (geo-grid, GBP audit, reviews, competitor radius)
+18. **seo-google** -- Google SEO APIs (GSC, PageSpeed, CrUX, Indexing API, GA4)
+19. **seo-backlinks** -- Backlink profile analysis (free: Moz, Bing, CC; premium: DataForSEO)
+20. **seo-cluster** -- SERP-based semantic clustering
+21. **seo-sxo** -- Search Experience Optimization
+22. **seo-drift** -- SEO drift monitoring
+23. **seo-ecommerce** -- E-commerce SEO intelligence
+24. **seo-firecrawl** -- Full-site crawling and site mapping via Firecrawl MCP (extension)
+25. **seo-dataforseo** -- Live SEO data via DataForSEO MCP (extension)
+26. **seo-image-gen** -- AI image generation for SEO assets via Gemini (extension)
+27. **seo-flow** -- FLOW framework integration (Find -> Leverage -> Optimize -> Win, 41 AI prompts, CC BY 4.0)
+28. **seo-refuter** -- Independent evidence-gate, contradiction, and root-cause decision pass
+29. **seo-ahrefs** -- Ahrefs API v3 evidence (optional extension)
+30. **seo-bing** -- Bing Webmaster and IndexNow (optional extension)
+31. **seo-seranking** -- SE Ranking API evidence (optional extension)
+32. **seo-profound** -- Profound AI-visibility evidence (optional extension)
+33. **seo-unlighthouse** -- Site-wide local Lighthouse lab evidence (optional extension)
+
+Before calling any optional provider, run `python scripts/provider_registry.py --capability <name> --json`. Select the first `ready` provider in the locked order, use `partial` only with an explicit coverage caveat, and represent unavailable data as `not_measured`. Never infer readiness from the presence of a skill folder alone.
 
 ## Subagents
 
 For parallel analysis during audits:
 - `seo-technical` -- Crawlability, indexability, security, CWV
 - `seo-content` -- E-E-A-T, readability, thin content
+- `seo-content-brief` -- SERP evidence, relevance-gated outline, information gain
+- `seo-refuter` -- Mandatory post-synthesis challenge of findings and health score
 - `seo-schema` -- Detection, validation, generation
 - `seo-sitemap` -- Structure, coverage, quality gates
 - `seo-performance` -- Core Web Vitals measurement

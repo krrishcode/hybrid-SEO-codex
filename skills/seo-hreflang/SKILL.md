@@ -15,6 +15,10 @@ metadata:
 ---
 
 # Hreflang & International SEO
+
+For translated content, apply `references/machine-translation-qa.md` and run
+`scripts/content_quality.py --json` on accessible language copies. Treat
+machine-translation indicators as review prompts, not automatic quality verdicts.
 ## Shared Data Cache
 
 **Step 0 -- Check shared data cache:**

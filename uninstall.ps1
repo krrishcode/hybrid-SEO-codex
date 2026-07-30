@@ -13,6 +13,7 @@ $skillNames = @(
     "seo-cluster",
     "seo-competitor-pages",
     "seo-content",
+    "seo-content-brief",
     "seo-dataforseo",
     "seo-drift",
     "seo-ecommerce",
@@ -29,6 +30,7 @@ $skillNames = @(
     "seo-performance",
     "seo-plan",
     "seo-programmatic",
+    "seo-refuter",
     "seo-schema",
     "seo-sitemap",
     "seo-sxo",
@@ -41,6 +43,7 @@ $agentNames = @(
     "seo-cluster",
     "seo-competitor-pages",
     "seo-content",
+    "seo-content-brief",
     "seo-dataforseo",
     "seo-drift",
     "seo-ecommerce",
@@ -56,6 +59,7 @@ $agentNames = @(
     "seo-performance",
     "seo-plan",
     "seo-programmatic",
+    "seo-refuter",
     "seo-schema",
     "seo-sitemap",
     "seo-sxo",
@@ -65,6 +69,22 @@ $agentNames = @(
 
 Write-Host "[INFO] Uninstalling Codex SEO..." -ForegroundColor Yellow
 
+$manager = Join-Path $skillsRoot "seo\scripts\install_manager.py"
+$manifest = Join-Path $codexRoot ".codex-seo\install-manifest.json"
+if ((Test-Path $manager) -and (Test-Path $manifest)) {
+    $python = Get-Command python -ErrorAction SilentlyContinue
+    if ($null -eq $python) {
+        throw "Python 3 is required for a manifest-safe uninstall."
+    }
+    & $python.Source $manager uninstall --codex-root $codexRoot --json
+    if ($LASTEXITCODE -ne 0) {
+        throw "Manifest-safe uninstall failed."
+    }
+    Write-Host "[OK] Codex SEO uninstalled; user-owned files and rollback backups were preserved." -ForegroundColor Green
+    exit 0
+}
+
+Write-Host "[WARN] Legacy install detected; removing only the historical fixed target list." -ForegroundColor Yellow
 foreach ($skill in $skillNames) {
     $path = Join-Path $skillsRoot $skill
     if (Test-Path $path) {

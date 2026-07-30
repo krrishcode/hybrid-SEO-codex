@@ -1,5 +1,24 @@
 # Changelog
 
+## [Hybrid Phase 7 release candidate] - 2026-07-31
+
+### Added
+
+- Golden offline SEO benchmark corpus with precision, recall, false-positive,
+  expectation-coverage and reproducibility thresholds.
+- Weekly read-only Claude/Codex upstream-lag monitoring with selective-review
+  policy and no automatic merges.
+- Cross-platform canonical-text SHA-256 release inventory with embedded
+  Ed25519 signature verification and exact-byte binary checks.
+- Phase 0-7 defect register, rollback playbook and final
+  Claude-SEO-versus-Hybrid-Codex-SEO evidence table.
+
+### Verified
+
+- Benchmark metrics: precision 1.0, recall 1.0, false-positive rate 0.0,
+  expectation coverage 1.0 and reproducibility 1.0 on the declared corpus.
+- No open or waived Critical/High defects.
+
 ## [1.9.6+codex.5] - 2026-04-28
 
 ### Fixed

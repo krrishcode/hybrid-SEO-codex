@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "phase": 4,
+  "name": "Orchestration and adversarial synthesis",
+  "status": "implementation-complete",
+  "completed_at": "2026-07-31",
+  "source": {
+    "strategy": "hybrid-native-orchestration-layer",
+    "codex_commit": "97c59bcdac3c9538bf0e3ae456c1e73aa387f85a",
+    "claude_commit": "09d37c7b66ed3ca9c6efbdb765a805a6c76a8f01",
+    "direct_claude_ports": [],
+    "reason": "Neither locked upstream supplies a reusable evidence-gated refuter and coverage-aware synthesis contract."
+  },
+  "deliverables": [
+    "contracts/specialist-output.schema.json",
+    "contracts/refuter-decision.schema.json",
+    "contracts/audit-report.schema.json",
+    "contracts/AGENT-OUTPUT.md",
+    "planning/phase4-routes.json",
+    "scripts/seo_refuter.py",
+    "scripts/seo_orchestrate.py",
+    "skills/seo-refuter/SKILL.md",
+    "agents/seo-refuter.toml",
+    "tests/fixtures/phase4/multi-specialist-audit.json",
+    "tests/test_phase4_orchestration.py",
+    "tests/test_phase4_contract.py",
+    "scripts/verify_phase4.py",
+    "docs/PHASE-4-ORCHESTRATION.md"
+  ],
+  "controls": [
+    "shared JSON contract across all TOML agents",
+    "evidence-aware selected/deferred/skipped routing",
+    "independent uphold/downgrade/reject/defer decision pass",
+    "unsupported Critical candidate rejection",
+    "explicit unresolved contradictions",
+    "exact and root-cause deduplication with traceability",
+    "measurement-coverage-aware health scoring",
+    "network-free deterministic replay"
+  ],
+  "local_verification": {
+    "phase4_verifier": "PASS",
+    "phase4_suite": {"passed": 15, "skipped": 0, "failed": 0},
+    "contract_regression_suite": {"passed": 37, "skipped": 0, "failed": 0},
+    "full_suite": {"passed": 353, "skipped": 0, "failed": 0},
+    "refuter_skill_validation": "PASS",
+    "runner_verification": {
+      "status": "PASS",
+      "scripts_help_passed": 79,
+      "compile_targets_passed": 80,
+      "failed": 0
+    }
+  },
+  "phase5_entry_gate": {
+    "phase4_verifier_passes": true,
+    "local_regression_suite_passes": true,
+    "local_test_skips": 0,
+    "remote_three_os_ci_required": true,
+    "phase5_features_present": false
+  }
+}

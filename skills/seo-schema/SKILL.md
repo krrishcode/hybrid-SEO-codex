@@ -14,6 +14,15 @@ metadata:
 ---
 
 # Schema Markup Analysis & Generation
+
+## Phase-3 executable checks
+
+Use `scripts/schema_generate.py` for Reservation, OrderAction,
+DiscussionForumPosting, and ProfilePage JSON-LD. Validate commerce markup with
+`scripts/schema_ecommerce_validate.py --json`, then wrap durable output with
+`scripts/specialist_evidence.py --capability schema-ecommerce-validate`.
+Read `references/deprecated-types-2024-2026.md` before recommending a rich-result
+type; FAQPage rich results were fully retired May 7, 2026.
 ## Shared Data Cache
 
 **Step 0 -- Check shared data cache:**
