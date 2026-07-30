@@ -50,7 +50,7 @@
     "phase7_verifier": "PASS",
     "phase7_suite": {"passed": 12, "skipped": 0, "failed": 0},
     "pre_signature_regression": {"passed": 385, "deselected": 4, "failed": 0},
-    "full_suite": {"passed": 390, "skipped": 0, "failed": 0},
+    "full_suite": {"passed": 391, "skipped": 0, "failed": 0},
     "all_phase_verifiers": "PASS",
     "runner_verification": {
       "status": "PASS",

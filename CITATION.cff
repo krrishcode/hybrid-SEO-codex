@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
-title: "Codex SEO"
-version: "1.9.6+codex.1"
-date-released: "2026-04-27"
+title: "Hybrid Codex SEO"
+version: "phase7-rc5"
+date-released: "2026-07-31"
 authors:
-  - name: "AgriciDaniel"
-url: "https://github.com/AgriciDaniel/codex-seo"
+  - name: "krrishcode"
+url: "https://github.com/krrishcode/hybrid-SEO-codex"
 license: "MIT"
 keywords:
   - seo
@@ -16,7 +16,12 @@ keywords:
   - python
 references:
   - type: software
-    title: "codex-seo"
+    title: "Claude SEO"
+    authors:
+      - name: "AgriciDaniel"
+    repository-code: "https://github.com/AgriciDaniel/claude-seo"
+  - type: software
+    title: "Codex SEO"
     authors:
       - name: "AgriciDaniel"
     repository-code: "https://github.com/AgriciDaniel/codex-seo"

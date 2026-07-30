@@ -1,7 +1,7 @@
 [project]
 name = "codex-seo"
 version = "1.9.6+codex.5"
-description = "Comprehensive SEO analysis skill suite for Codex"
+description = "Evidence-driven Hybrid SEO analysis skill suite for Codex"
 requires-python = ">=3.10"
 license = "MIT"
 readme = "README.md"
@@ -17,7 +17,7 @@ keywords = [
   "mcp",
 ]
 authors = [
-  { name = "AgriciDaniel" },
+  { name = "krrishcode" },
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -33,5 +33,5 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/AgriciDaniel/codex-seo"
-Repository = "https://github.com/AgriciDaniel/codex-seo"
+Homepage = "https://github.com/krrishcode/hybrid-SEO-codex"
+Repository = "https://github.com/krrishcode/hybrid-SEO-codex"

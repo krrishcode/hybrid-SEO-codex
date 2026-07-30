@@ -1,29 +1,38 @@
 <p align="center">
-  <img src="screenshots/cover-image.webp" alt="Codex SEO: SEO audit skill suite for Codex" width="100%">
+  <img src="screenshots/cover-image.webp" alt="Hybrid Codex SEO: evidence-driven SEO skill suite for Codex" width="100%">
 </p>
 
-<h2 align="center">
-  <a href="https://www.youtube.com/watch?v=39FE6_oRcYY">Watch on YouTube</a>
-</h2>
+# Hybrid Codex SEO
 
-# Codex SEO - SEO Audit Skill Suite for Codex
+Evidence-driven SEO analysis suite for Codex with 1 orchestrator skill, 28
+specialist workflows, 26 TOML agent profiles, independent refutation,
+deterministic runners, and production-grade audit reporting.
 
-Codex-first SEO analysis suite with 1 orchestrator skill, 28 specialist workflows, 26 TOML agent profiles, evidence-aware routing, independent refutation, deterministic runners, and premium audit reporting.
-
-[![CI](https://github.com/AgriciDaniel/codex-seo/actions/workflows/runners-ci.yml/badge.svg)](https://github.com/AgriciDaniel/codex-seo/actions/workflows/runners-ci.yml)
-[![Release](https://img.shields.io/github/v/release/AgriciDaniel/codex-seo?label=Release)](https://github.com/AgriciDaniel/codex-seo/releases)
+[![CI](https://github.com/krrishcode/hybrid-SEO-codex/actions/workflows/runners-ci.yml/badge.svg)](https://github.com/krrishcode/hybrid-SEO-codex/actions/workflows/runners-ci.yml)
+[![Security](https://github.com/krrishcode/hybrid-SEO-codex/actions/workflows/security.yml/badge.svg)](https://github.com/krrishcode/hybrid-SEO-codex/actions/workflows/security.yml)
+[![Phase 7 RC5](https://img.shields.io/badge/release-Phase_7_RC5-16a34a)](planning/release-manifest.json)
+[![Developer](https://img.shields.io/badge/developer-krrishcode-0a66c2)](https://github.com/krrishcode)
 [![Codex Skill](https://img.shields.io/badge/Codex-Skill_Suite-blue)](https://github.com/openai/codex)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](pyproject.toml)
 [![Workflows](https://img.shields.io/badge/SEO_Workflows-28-orange)](docs/COMMANDS.md)
 
-Codex SEO uses the Codex repository locked at `97c59bc` as its execution base and selectively ports reviewed capabilities from Claude SEO commit `09d37c7`. Phase manifests preserve exact provenance; the project does not claim unreviewed synchronization with upstream `main`.
+**Developed and maintained by [krrishcode](https://github.com/krrishcode).**
+
+Hybrid Codex SEO is an independent Codex-first project that combines the
+strongest reviewed capabilities from Claude SEO and Codex SEO with a new
+evidence-contract, refutation, orchestration, packaging, benchmark, and signed
+release layer. It uses Codex SEO commit `97c59bc` as its execution base and
+selectively ports reviewed capabilities from Claude SEO commit `09d37c7`.
+Phase manifests preserve exact provenance; the project does not claim
+unreviewed synchronization with either upstream `main`.
 
 It covers technical SEO, on-page analysis, content quality, E-E-A-T, schema markup, image optimization, sitemap architecture, Core Web Vitals, GEO/AEO for AI search, backlinks, local SEO, maps intelligence, Google APIs, semantic clustering, SXO, drift monitoring, e-commerce SEO, hreflang, FLOW prompts, DataForSEO, Firecrawl, and Gemini/nanobanana image workflows.
 
 ## Contents
 
 - [Status](#status)
+- [Developer](#developer)
 - [Install](#install)
 - [Quick Start](#quick-start)
 - [Visual Overview](#visual-overview)
@@ -46,39 +55,53 @@ It covers technical SEO, on-page analysis, content quality, E-E-A-T, schema mark
 ## Status
 
 - Repository visibility: public.
-- Current release: [`v1.9.6-codex.5`](https://github.com/AgriciDaniel/codex-seo/releases/tag/v1.9.6-codex.5).
-- Installer default ref: `v1.9.6-codex.5`.
-- Latest local validation: 389 tests passing with zero skips, Phase 0-7 verifiers passing, golden benchmark thresholds passing, and signed release integrity passing.
+- Current verified candidate: `hybrid-codex-seo-phase7-rc5`.
+- Installer default ref: `main`.
+- Latest validation: 391 tests passing with zero skips, Phase 0-7 verifiers passing, golden benchmark thresholds passing, and Ed25519-signed release integrity passing.
 - Runtime credentials stay outside the repo under Codex/local config paths.
 - Discovery topics: `codex`, `codex-cli`, `codex-skills`, `seo`, `ai-seo`, `ai-search`, `technical-seo`, `generative-engine-optimization`, `core-web-vitals`, `schema-markup`, `local-seo`, `ecommerce-seo`, `content-strategy`, `google-search-console`, `dataforseo`, `mcp`, `python`, `automation`, `marketing-automation`, `open-source`.
+
+## Developer
+
+Hybrid Codex SEO is designed, integrated, hardened, and maintained by
+**[krrishcode](https://github.com/krrishcode)**.
+
+- Role: Lead developer and maintainer
+- Repository: [github.com/krrishcode/hybrid-SEO-codex](https://github.com/krrishcode/hybrid-SEO-codex)
+- Responsibilities: hybrid architecture, Codex-native integration, evidence
+  contracts, deterministic orchestration, security hardening, packaging,
+  benchmarks, release integrity, and ongoing maintenance
+
+The upstream projects and their authors remain credited in
+[Credits](#credits) and [Attribution](#attribution).
 
 ## Install
 
 ### One-Line Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/AgriciDaniel/codex-seo/v1.9.6-codex.5/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/krrishcode/hybrid-SEO-codex/main/install.sh | bash
 ```
 
 Windows:
 
 ```powershell
-irm https://raw.githubusercontent.com/AgriciDaniel/codex-seo/v1.9.6-codex.5/install.ps1 | iex
+irm https://raw.githubusercontent.com/krrishcode/hybrid-SEO-codex/main/install.ps1 | iex
 ```
 
 ### Review Before Installing
 
 ```bash
-git clone https://github.com/AgriciDaniel/codex-seo.git
-cd codex-seo
+git clone https://github.com/krrishcode/hybrid-SEO-codex.git
+cd hybrid-SEO-codex
 bash install.sh
 ```
 
 Windows:
 
 ```powershell
-git clone https://github.com/AgriciDaniel/codex-seo.git
-cd codex-seo
+git clone https://github.com/krrishcode/hybrid-SEO-codex.git
+cd hybrid-SEO-codex
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
@@ -93,8 +116,8 @@ manifest-based uninstaller.
 
 ```bash
 CODEX_HOME=~/.codex \
-CODEX_SEO_REPO=https://github.com/AgriciDaniel/codex-seo \
-CODEX_SEO_REF=v1.9.6-codex.5 \
+CODEX_SEO_REPO=https://github.com/krrishcode/hybrid-SEO-codex \
+CODEX_SEO_REF=main \
 bash install.sh
 ```
 
@@ -102,7 +125,7 @@ bash install.sh
 |---|---|
 | `CODEX_HOME` | Alternate Codex home. Defaults to `~/.codex`. |
 | `CODEX_SEO_REPO` | Git URL, fork URL, or local repository path. |
-| `CODEX_SEO_REF` | Branch, tag, or commit. Defaults to `v1.9.6-codex.5`. |
+| `CODEX_SEO_REF` | Branch, tag, or commit. Defaults to `main`. |
 | `CODEX_SEO_SKIP_PLAYWRIGHT_BROWSER=1` | Skip Chromium install for visual/PDF workflows. |
 | `CODEX_SEO_PLAYWRIGHT_WITH_DEPS=1` | Ask Playwright to install system dependencies where supported. |
 
@@ -555,10 +578,22 @@ Use [CONTRIBUTING.md](CONTRIBUTING.md) for local setup and validation, [CODE_OF_
 
 ## Credits
 
-Special thanks to [avalonreset](https://github.com/avalonreset) for making the Codex conversion possible and for creating the initial Codex SEO version that this repository builds on.
+- Hybrid architecture, integration, security hardening, evidence system,
+  benchmarks, and Phase 0-7 implementation:
+  **[krrishcode](https://github.com/krrishcode)**.
+- Original Claude SEO project and SEO capability foundation:
+  [AgriciDaniel](https://github.com/AgriciDaniel).
+- Initial Codex SEO conversion:
+  [avalonreset](https://github.com/avalonreset).
 
 ## Attribution
 
-Original project and concept by [AgriciDaniel](https://github.com/AgriciDaniel) in [`claude-seo`](https://github.com/AgriciDaniel/claude-seo). This Codex port preserves upstream SEO capabilities and adapts the runtime for Codex skills, TOML agents, plugin discovery, cache sharing, MCP extension setup, and API-safe wrappers.
+Hybrid Codex SEO is developed and maintained by
+[krrishcode](https://github.com/krrishcode). It builds on the MIT-licensed
+[`claude-seo`](https://github.com/AgriciDaniel/claude-seo) and
+[`codex-seo`](https://github.com/AgriciDaniel/codex-seo) projects by
+[AgriciDaniel](https://github.com/AgriciDaniel), while adding the independent
+Hybrid Phase 0-7 architecture documented in this repository.
 
-Codex SEO is released under the MIT License. FLOW prompt references retain their upstream attribution and licensing notices where included.
+Hybrid Codex SEO is released under the MIT License. Upstream copyright,
+attribution, and FLOW prompt licensing notices remain preserved where included.

@@ -8,9 +8,9 @@
   "file_hash_mode": "sha256-canonical-text-lf-v1",
   "files": [
     {
-      "bytes": 2044,
+      "bytes": 1909,
       "path": ".codex-plugin/plugin.json",
-      "sha256": "a624e074758a32de4617a667dc4c56db965cd30b938a97ce51d866a243f31695"
+      "sha256": "f4c21b63158e6ffa7c9e8e2d4e1a15c2a164410cdb943e0551c8f2fa951ebb19"
     },
     {
       "bytes": 310,
@@ -58,9 +58,9 @@
       "sha256": "f1740be3768c9711849ddc9bb6d3a0cc2fd565eb98130296469ec65b7c926c5a"
     },
     {
-      "bytes": 2300,
+      "bytes": 2339,
       "path": ".github/workflows/runners-ci.yml",
-      "sha256": "e61db6cc055b0f687056ebb1ca1c2421cc42ec10c573a753375f31fadbd5a613"
+      "sha256": "ed9204fe76f0ea980fe73eab391d6154a5e129a3eb874140942c65b8bc12de66"
     },
     {
       "bytes": 698,
@@ -83,19 +83,19 @@
       "sha256": "a11b8a0d96136a13df3a99e4a09c637d5ecd77658f7b03308e66251c72dfbf14"
     },
     {
-      "bytes": 3104,
+      "bytes": 3514,
       "path": "CHANGELOG.md",
-      "sha256": "65d4dcc12344bea9a81e82c40a464e352da91eeba0473be4a313f7fbe6d57fb9"
+      "sha256": "34c9dbd8796e1ad2a318a59067e59c8a5da4d181e4d9637da4abf3c5d1b09bf5"
     },
     {
-      "bytes": 494,
+      "bytes": 652,
       "path": "CITATION.cff",
-      "sha256": "924b8a08cc4c5f1e134def859a85cb058addb1012d06af0c9c27b34d5f4364a1"
+      "sha256": "6173bad9ec84d484bd4afa27d49774f2fdd7a29d7cf85e268d3a82e3837e6c73"
     },
     {
-      "bytes": 59,
+      "bytes": 57,
       "path": "CODEOWNERS",
-      "sha256": "980cbd0522ea32d7f96074ed21a9e383f7fbc325802f5e29ca59899e4348a3f7"
+      "sha256": "a20df08a94400f89602ed5292a6a1da08926cbe6a5150057236242bf58df5e1d"
     },
     {
       "bytes": 887,
@@ -118,9 +118,9 @@
       "sha256": "eb858966e5b1779684744d4b9fa8e985ffa145f74826d3383348035687a44019"
     },
     {
-      "bytes": 26683,
+      "bytes": 27951,
       "path": "README.md",
-      "sha256": "7e5f6fb2ff85745c17bcdbd5776ac3c2f7cf9d2142989f97480b214d537ad0dd"
+      "sha256": "43e2e3ea9897b9eb65ada04b7869f25d686a74f8fd1196823bc8d6579ea04fa8"
     },
     {
       "bytes": 1037,
@@ -778,14 +778,14 @@
       "sha256": "d82a449887f116530592637c5225b547ac9223d006901344cf78b10615f0f801"
     },
     {
-      "bytes": 12936,
+      "bytes": 12931,
       "path": "install.ps1",
-      "sha256": "0ea5bcd7a81f5c9efbc3f2f90a509cf4df348f5b4044b97de0b8a521c66d215c"
+      "sha256": "20d898e9418f75ba5ad7e8eca15ed1f95269fc5b6ddc642adc4530c302c34e46"
     },
     {
-      "bytes": 8693,
+      "bytes": 8688,
       "path": "install.sh",
-      "sha256": "aa34c86ac7043974a14335b05e983a6493ca1e72be2f3a79316e9c9b4b5b5064"
+      "sha256": "e40a5c0364d7dfbac4684583ba4e318fe0ae964a06e1227dd5882d859a1805f5"
     },
     {
       "bytes": 1607,
@@ -865,7 +865,7 @@
     {
       "bytes": 2238,
       "path": "planning/phase7-manifest.json",
-      "sha256": "61329348f345d2432f356970f00956f341904e0333e38a7038ee9d7a34a6403d"
+      "sha256": "5c414b974901f49687d6d89c59801fb3dc5e667dfb8a42cc757352cb1d98b898"
     },
     {
       "bytes": 5389,
@@ -875,7 +875,7 @@
     {
       "bytes": 113,
       "path": "planning/release-public-key.pem",
-      "sha256": "1053301b28bbdfd7d0f990c21189e6ceff575a9d53922aa5687465d7a88a6a3d"
+      "sha256": "0d678fde95065ac06e9951953b03e2831c74ff2311d102358d4d669b3da36404"
     },
     {
       "bytes": 410,
@@ -888,9 +888,9 @@
       "sha256": "859db2e33fa0a0f40db66dea2f17fd16ae93cd51f79d143be818206f01285245"
     },
     {
-      "bytes": 989,
+      "bytes": 1006,
       "path": "pyproject.toml",
-      "sha256": "5c698bd86cff697c61def0aeb1ec5fc796a2ecad65966df619c7bff5ad349e99"
+      "sha256": "26e5983493189ba09e91bddaebddb3e114714d67e51ff9345411195fc6a465be"
     },
     {
       "bytes": 349,
@@ -1343,9 +1343,9 @@
       "sha256": "92321b8150d3dd5302a650e31a6cf552402b10ef1a7a5f0e628ac078a8e451c1"
     },
     {
-      "bytes": 5537,
+      "bytes": 6450,
       "path": "scripts/verify_phase0.py",
-      "sha256": "41e6f58982fad999a6c8cfdf4a7d8ce470244c466040e466e6826e54f955b5f4"
+      "sha256": "ba4036ee3a4fec0fc47b86e8b6f25f8f1e3a34c10b52be435ed553d3dcd7a04f"
     },
     {
       "bytes": 6852,
@@ -2213,9 +2213,9 @@
       "sha256": "dc73137723b5270bc18d4916f13b1105b9b476daa576aa772d83a3601fd1ea1b"
     },
     {
-      "bytes": 9124,
+      "bytes": 9256,
       "path": "tests/test_codex_port_contracts.py",
-      "sha256": "d9b0873941b210ca310c6341d79274d4db30d56f1e8f57aa328367bab66d6679"
+      "sha256": "199554fea59873d44c9580ebecbf36bd52fe3dcb7040a2debdd8903f8b1eadc3"
     },
     {
       "bytes": 9962,
@@ -2263,9 +2263,9 @@
       "sha256": "7b99e57f0c6d7b9b39c310279ada0e886b9a3dcad75274a6eaba14a5e43b5f76"
     },
     {
-      "bytes": 1192,
+      "bytes": 1912,
       "path": "tests/test_phase0_contract.py",
-      "sha256": "23cda546e3d17a507cd9d24497e204581de46df579889451a27e8a3a88f0208f"
+      "sha256": "5ffa3b2edd0685cac6ffa3eec62c904b5120987e1131f79440d68cc109d4f602"
     },
     {
       "bytes": 2301,
@@ -2420,12 +2420,12 @@
       "version": "1.9.6+codex.5"
     }
   },
-  "payload_sha256": "0de2144e794f5f98d714262af6de6a89c7f3dfd3ea83be7da25d753508c6ebcb",
-  "release_id": "hybrid-codex-seo-phase7-rc3",
+  "payload_sha256": "9511881ac190d1bfed42176ffa56082b13f2c6bdfeef1d3b1ba4cfb326c5c443",
+  "release_id": "hybrid-codex-seo-phase7-rc5",
   "schema_version": "1.1",
   "signing": {
     "algorithm": "Ed25519",
-    "public_key": "gzpavOGqyYl1aDw6Nc3KbfUAsJe5k5EWtUtodenVLXY=",
-    "signature": "OFaCqD13936BFEs7CBJo8bwHj1B/+mJbcjQ3MYuq3UdqDp2mOOGBSRk06UGUHKVNB3mmNSAGTFZjN8YRlrRaAg=="
+    "public_key": "uPDeEW1T7n8HY2bueiOByihg1t7n6hE0wjiYVt7zQpA=",
+    "signature": "VfZUeyNopzYMpQMK/iG+4njdIRJF32cy1aauTlYgg7PpkeDsQpaKZydeJxJct2vtLHcP+l2VlkJErNQpUii3AA=="
   }
 }

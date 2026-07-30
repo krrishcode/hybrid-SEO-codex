@@ -2,6 +2,15 @@
 
 ## [Hybrid Phase 7 release candidate] - 2026-07-31
 
+### Changed
+
+- Established `krrishcode` as the Hybrid Codex SEO developer and maintainer
+  across README, plugin metadata, citation, CODEOWNERS, and installer defaults
+  while preserving upstream attribution.
+- Corrected Phase-0 verification for committed/fresh-clone repositories by
+  validating the locked Codex baseline as an ancestor instead of requiring
+  `HEAD` to remain frozen at the baseline commit.
+
 ### Added
 
 - Golden offline SEO benchmark corpus with precision, recall, false-positive,

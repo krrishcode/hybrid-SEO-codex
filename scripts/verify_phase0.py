@@ -78,14 +78,38 @@ def verify() -> dict[str, Any]:
     claude_lock = lock["repositories"]["claude"]
     try:
         checks["head"] = git_output("rev-parse", "HEAD")
-        checks["claude_head"] = git_output("rev-parse", "claude-upstream/main")
+        checks["codex_baseline"] = git_output(
+            "rev-parse", "--verify", f"{codex_lock['commit']}^{{commit}}"
+        )
+        checks["codex_baseline_merge_base"] = git_output(
+            "merge-base", codex_lock["commit"], "HEAD"
+        )
     except (OSError, subprocess.CalledProcessError) as exc:
         errors.append(f"git verification failed: {exc}")
     else:
-        if checks["head"] != codex_lock["commit"]:
-            errors.append("HEAD does not match locked Codex baseline commit")
+        checks["codex_baseline_is_ancestor"] = (
+            checks["codex_baseline_merge_base"] == codex_lock["commit"]
+        )
+        if not checks["codex_baseline_is_ancestor"]:
+            errors.append("locked Codex baseline commit is not an ancestor of HEAD")
+
+    claude_ref = subprocess.run(
+        ["git", "rev-parse", "--verify", "claude-upstream/main"],
+        cwd=ROOT,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if claude_ref.returncode == 0:
+        checks["claude_head"] = claude_ref.stdout.strip()
+        checks["claude_remote_check"] = "verified"
         if checks["claude_head"] != claude_lock["commit"]:
             errors.append("claude-upstream/main does not match locked Claude commit")
+    else:
+        # Fresh CI clones do not carry local upstream remotes. The weekly
+        # upstream-lag workflow performs the network-backed lock comparison.
+        checks["claude_head"] = None
+        checks["claude_remote_check"] = "not_available_offline"
 
     checks["baseline_counts"] = baseline_counts(codex_lock["commit"])
     expected_counts = manifest["baseline_inventory"]["codex"]

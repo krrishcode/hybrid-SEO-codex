@@ -78,8 +78,10 @@ def test_codex_plugin_manifest_is_valid():
     assert manifest["version"] == "1.9.6+codex.5"
     assert manifest["skills"] == "./skills/"
     assert manifest["hooks"] == "./hooks/hooks.json"
-    assert manifest["repository"] == "https://github.com/AgriciDaniel/codex-seo"
-    assert manifest["interface"]["displayName"] == "Codex SEO"
+    assert manifest["author"]["name"] == "krrishcode"
+    assert manifest["repository"] == "https://github.com/krrishcode/hybrid-SEO-codex"
+    assert manifest["interface"]["displayName"] == "Hybrid Codex SEO"
+    assert manifest["interface"]["developerName"] == "krrishcode"
 
 
 def test_expected_skills_and_agents_exist():
