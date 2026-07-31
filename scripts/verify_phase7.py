@@ -11,6 +11,7 @@ from typing import Any
 
 import benchmark_suite
 import release_integrity
+import sync_claude_knowledge
 import verify_phase6
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +32,7 @@ def verify() -> dict[str, Any]:
         ROOT / "planning" / "upstream-lag-policy.json",
         ROOT / "planning" / "upstream-status.json",
         ROOT / "planning" / "known-defects.json",
+        ROOT / "planning" / "knowledge-sync.json",
         ROOT / "planning" / "final-comparison.json",
         ROOT / "planning" / "release-public-key.pem",
         ROOT / "planning" / "release-manifest.json",
@@ -41,6 +43,7 @@ def verify() -> dict[str, Any]:
         ROOT / "scripts" / "benchmark_suite.py",
         ROOT / "scripts" / "upstream_lag.py",
         ROOT / "scripts" / "release_integrity.py",
+        ROOT / "scripts" / "sync_claude_knowledge.py",
         ROOT / ".github" / "workflows" / "upstream-lag.yml",
     ]
     missing = [str(path.relative_to(ROOT)) for path in required if not path.is_file()]
@@ -82,6 +85,11 @@ def verify() -> dict[str, Any]:
     }
     if benchmark["status"] != "PASS" or benchmark["metrics"] != expected_metrics:
         errors.append(f"benchmark gate failed or thresholds were weakened: {benchmark}")
+
+    knowledge = sync_claude_knowledge.check_sync()
+    checks["knowledge_sync"] = knowledge
+    if knowledge["status"] != "PASS":
+        errors.append(f"Claude SEO knowledge sync failed: {knowledge['errors']}")
 
     checks["upstream_status"] = upstream["status"]
     for name, locked in lock["repositories"].items():

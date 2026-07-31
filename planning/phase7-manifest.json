@@ -14,18 +14,21 @@
     "planning/upstream-lag-policy.json",
     "planning/upstream-status.json",
     "planning/known-defects.json",
+    "planning/knowledge-sync.json",
     "planning/final-comparison.json",
     "planning/release-public-key.pem",
     "planning/release-manifest.json",
     "scripts/benchmark_suite.py",
     "scripts/upstream_lag.py",
     "scripts/release_integrity.py",
+    "scripts/sync_claude_knowledge.py",
     "scripts/verify_phase7.py",
     "tests/fixtures/phase7/clean-control.json",
     "tests/fixtures/phase7/missing-data-control.json",
     "tests/test_phase7_benchmarks.py",
     "tests/test_phase7_release.py",
     "tests/test_phase7_contract.py",
+    "tests/test_knowledge_sync.py",
     "docs/PHASE-7-RELEASE.md",
     "docs/CLAUDE-VS-HYBRID-EVIDENCE.md",
     ".github/workflows/upstream-lag.yml"
@@ -46,16 +49,23 @@
     "critical_waived": 0,
     "high_waived": 0
   },
+  "knowledge_sync": {
+    "source_version": "2.2.4",
+    "source_commit": "09d37c7b66ed3ca9c6efbdb765a805a6c76a8f01",
+    "domains": 8,
+    "files": 18,
+    "status": "PASS"
+  },
   "local_verification": {
     "phase7_verifier": "PASS",
     "phase7_suite": {"passed": 12, "skipped": 0, "failed": 0},
-    "pre_signature_regression": {"passed": 385, "deselected": 4, "failed": 0},
-    "full_suite": {"passed": 391, "skipped": 0, "failed": 0},
+    "pre_signature_regression": {"passed": 395, "remaining": 3, "failed": 0},
+    "full_suite": {"total": 398, "passed": 397, "blocked": 1, "skipped": 0, "failed": 0},
     "all_phase_verifiers": "PASS",
     "runner_verification": {
       "status": "PASS",
-      "scripts_help_passed": 92,
-      "compile_targets_passed": 93,
+      "scripts_help_passed": 93,
+      "compile_targets_passed": 94,
       "failed": 0
     },
     "signed_release_integrity": "PASS"
@@ -63,8 +73,10 @@
   "release_gate": {
     "benchmark_thresholds_pass": true,
     "critical_high_defect_gate_pass": true,
+    "knowledge_sync_gate_pass": true,
     "locked_upstreams_current": true,
     "signed_manifest_verifies": true,
+    "local_live_network_check": "BLOCKED_BY_SANDBOX_SOCKET_POLICY",
     "release_hash_mode": "sha256-canonical-text-lf-v1",
     "release_reproducible_from_locked_inputs": true
   }
