@@ -46,6 +46,21 @@ When lag is detected:
 5. update `upstream.lock.json` only after review;
 6. regenerate and sign the release manifest.
 
+## Claude knowledge synchronization
+
+Eight SEO knowledge domains use Claude SEO `2.2.4` at the locked commit as
+their baseline. Hybrid-specific instructions are limited to Codex execution,
+safe acquisition, caching, evidence, refutation, and output contracts. Current
+primary-source documentation overrides either repository when they conflict.
+
+```bash
+python scripts/sync_claude_knowledge.py --check --json
+```
+
+Maintainers with the locked Claude Git object available can run `--apply`,
+review the diff and primary sources, then rerun the complete release gates.
+Automatic upstream merging remains prohibited.
+
 ## Signed release process
 
 Phase 7 uses Ed25519. The private key must remain outside the repository. The
@@ -56,6 +71,7 @@ SHA-256 for every release file.
 ```bash
 python scripts/release_integrity.py verify --json
 python scripts/benchmark_suite.py --json
+python scripts/sync_claude_knowledge.py --check --json
 python scripts/verify_phase7.py --json
 ```
 

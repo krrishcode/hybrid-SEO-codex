@@ -1,0 +1,135 @@
+{
+  "domains": [
+    "seo-content",
+    "seo-geo",
+    "seo-technical",
+    "seo-schema",
+    "seo-local",
+    "seo-hreflang",
+    "seo-programmatic",
+    "seo-ecommerce"
+  ],
+  "files": [
+    {
+      "local_sha256": "888d7e4c4822d22f07d170e6495d6b4e757761816cfe5055e0c0a87436cab20c",
+      "mode": "claude-knowledge-with-hybrid-execution-overlay",
+      "path": "skills/seo-content/SKILL.md",
+      "source_sha256": "ca063ff11cef72233c36216cf3d20b64b45b40e3f25cc62171f9b17090626165"
+    },
+    {
+      "local_sha256": "21f2ff9ad38aabc89f1cdda8a7b7c5da6b80ec9468b304c512527b8df65d5ea7",
+      "mode": "claude-knowledge-with-hybrid-execution-overlay",
+      "path": "skills/seo-geo/SKILL.md",
+      "source_sha256": "3ca8ff6f10b5284bdd2fafe920fbab4a611f851faddd4e9e63bb3dde16b83973"
+    },
+    {
+      "local_sha256": "11704153f11c1815077778dc8e798265127ba3a2f88143c23830dee29c149195",
+      "mode": "claude-knowledge-with-hybrid-execution-overlay",
+      "path": "skills/seo-technical/SKILL.md",
+      "source_sha256": "a5eb76b4f1a99cf0322c38ea188c27e0820ecde773a7b359f8350c16fc42df9b"
+    },
+    {
+      "local_sha256": "1583d6f10fc7ce3c42e79a108691d75bc1a81b573695293a5d41bb515ef336b6",
+      "mode": "claude-knowledge-with-hybrid-execution-overlay",
+      "path": "skills/seo-schema/SKILL.md",
+      "source_sha256": "96c6b7965f712f2f6286a841bc962c8bee1a2430f1f9a93347e635117b58f00f"
+    },
+    {
+      "local_sha256": "739bc519d59506ee21833082d5077e5802ce1d9112880e3d614a400a1a715027",
+      "mode": "claude-knowledge-with-hybrid-execution-overlay",
+      "path": "skills/seo-local/SKILL.md",
+      "source_sha256": "4abe475ed1189d872c0d79143d485d6c2becafc0278e7e59e46664d8ca68d857"
+    },
+    {
+      "local_sha256": "8aa49f8127feb8f23c37919594dc90fc1058506d2afa89ccabff016f348c2d6e",
+      "mode": "claude-knowledge-with-hybrid-execution-overlay",
+      "path": "skills/seo-hreflang/SKILL.md",
+      "source_sha256": "b7ba26b437da989ed354a38d4b559c8f4a2a46586581f68d480bb01ad7dd3328"
+    },
+    {
+      "local_sha256": "ea2707e1db0bc57d71c15157449b373335f9607f03414651a294c325f138d8eb",
+      "mode": "claude-knowledge-with-hybrid-execution-overlay",
+      "path": "skills/seo-programmatic/SKILL.md",
+      "source_sha256": "929897b2106b6ec43406b5cfc0f53da9ec3e90fff83f2d53e4043d6c589bf27f"
+    },
+    {
+      "local_sha256": "6a272c39997d2940139f4600fad1bd9471cf33f5c00ac996a6ff9df36d8d0ad8",
+      "mode": "claude-knowledge-with-hybrid-execution-overlay",
+      "path": "skills/seo-ecommerce/SKILL.md",
+      "source_sha256": "a2e946e520eb22b9275bd3b02c1f61ed58cc0b90082e8134eb6c1af8e3a0b821"
+    },
+    {
+      "local_sha256": "791f08d34112e8f17603d15257a4a664413207e7314ca42f0cd54d0569baf2b2",
+      "mode": "claude-reference-with-codex-command-adaptation",
+      "path": "skills/seo-geo/references/google-ai-optimization-guide.md",
+      "source_sha256": "7b69676f939485d60d168db38f72b404551d54f4a03849472b3e615a28bf9a8d"
+    },
+    {
+      "local_sha256": "fe2c30c69134de173e5012a95e58113aad0db967b0acea83f7a8acc3ec3bd4c4",
+      "mode": "claude-reference-with-codex-command-adaptation",
+      "path": "skills/seo-geo/references/llmstxt-evidence.md",
+      "source_sha256": "b2b4dfaf2a00c850ea98962b19d32afdd1be08b8028a3f8abd96eed3384f2d7b"
+    },
+    {
+      "local_sha256": "aca275929cc1ee13827ee863ee66a90a553192508653bad5fe14ddc28e1f4ce0",
+      "mode": "claude-reference-with-codex-command-adaptation",
+      "path": "skills/seo-technical/references/agent-friendly-pages.md",
+      "source_sha256": "524a48afd1df7f8768491ea8de1f5d541a5dc329b04fc4d796e197f6e5000c8c"
+    },
+    {
+      "local_sha256": "e6e4c5b54092d8b2d7a0f3c3f38db306be948e9b6949b542f2d53426eff051f4",
+      "mode": "claude-reference-with-codex-command-adaptation",
+      "path": "skills/seo-schema/references/deprecated-types-2024-2026.md",
+      "source_sha256": "e6e4c5b54092d8b2d7a0f3c3f38db306be948e9b6949b542f2d53426eff051f4"
+    },
+    {
+      "local_sha256": "3420bffb9eec6c5fcb7cb025ed9c35884f61786eea8f49664e15c627807c2009",
+      "mode": "claude-reference-with-codex-command-adaptation",
+      "path": "skills/seo-hreflang/references/content-parity.md",
+      "source_sha256": "3420bffb9eec6c5fcb7cb025ed9c35884f61786eea8f49664e15c627807c2009"
+    },
+    {
+      "local_sha256": "b9719c15c897af247aa1601dc59b7ef856efd0f5226112f741145091e67166eb",
+      "mode": "claude-reference-with-codex-command-adaptation",
+      "path": "skills/seo-hreflang/references/cultural-profiles.md",
+      "source_sha256": "b9719c15c897af247aa1601dc59b7ef856efd0f5226112f741145091e67166eb"
+    },
+    {
+      "local_sha256": "f9278680533041a72e3fe7fc29244453a7bf9542e9f25f16da9a5c1590f7b310",
+      "mode": "claude-reference-with-codex-command-adaptation",
+      "path": "skills/seo-hreflang/references/locale-formats.md",
+      "source_sha256": "f9278680533041a72e3fe7fc29244453a7bf9542e9f25f16da9a5c1590f7b310"
+    },
+    {
+      "local_sha256": "9ed15a98b58a03bd1922053b7286475c5c4854e6b8d6d534ca245eb0a3e1fe15",
+      "mode": "claude-reference-with-codex-command-adaptation",
+      "path": "skills/seo-hreflang/references/machine-translation-qa.md",
+      "source_sha256": "df932df0448e284ee1cd05f2b39ad257bdf663a814b41014b60b3af633a530c8"
+    },
+    {
+      "local_sha256": "2d4474f671dae58255c5b54050f9a686e75a8124df69e5f5e3c19337b6655ac8",
+      "mode": "claude-reference-with-codex-command-adaptation",
+      "path": "skills/seo-ecommerce/references/marketplace-endpoints.md",
+      "source_sha256": "2d4474f671dae58255c5b54050f9a686e75a8124df69e5f5e3c19337b6655ac8"
+    },
+    {
+      "local_sha256": "2ba7b8d97451f78149e39d2a535eacd389457bb3d35adcaaa105c6103fa59b9d",
+      "mode": "claude-reference-with-codex-command-adaptation",
+      "path": "skills/seo-ecommerce/references/ucp-universal-commerce-protocol.md",
+      "source_sha256": "f3941a34fb95c091275cfb85a0a7d80c4701bc3b2ea00652ebdc792153f74364"
+    }
+  ],
+  "policy": {
+    "automatic_upstream_merge": false,
+    "execution_engine": "hybrid-codex-seo",
+    "knowledge_baseline": "claude-seo",
+    "primary_source_override": true
+  },
+  "schema_version": "1.0",
+  "source": {
+    "commit": "09d37c7b66ed3ca9c6efbdb765a805a6c76a8f01",
+    "repository": "https://github.com/AgriciDaniel/claude-seo.git",
+    "version": "2.2.4"
+  },
+  "synced_on": "2026-07-31"
+}

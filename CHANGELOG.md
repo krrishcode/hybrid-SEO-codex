@@ -1,6 +1,6 @@
 # Changelog
 
-## [Hybrid Phase 7 release candidate] - 2026-07-31
+## [2.2.4+hybrid.1 / Hybrid Phase 7 release candidate RC6] - 2026-07-31
 
 ### Changed
 
@@ -10,6 +10,9 @@
 - Corrected Phase-0 verification for committed/fresh-clone repositories by
   validating the locked Codex baseline as an ancestor instead of requiring
   `HEAD` to remain frozen at the baseline commit.
+- Synchronized 18 Claude SEO 2.2.4 knowledge files across content, GEO,
+  technical, schema, local, hreflang, programmatic, and e-commerce while
+  retaining Hybrid execution/evidence overlays and primary-source overrides.
 
 ### Added
 
@@ -26,6 +29,8 @@
 
 - Benchmark metrics: precision 1.0, recall 1.0, false-positive rate 0.0,
   expectation coverage 1.0 and reproducibility 1.0 on the declared corpus.
+- Claude SEO 2.2.4 knowledge parity checks pass for all 18 synchronized files,
+  and all 93 runner help contracts plus 94 compile targets pass.
 - No open or waived Critical/High defects.
 
 ## [1.9.6+codex.5] - 2026-04-28

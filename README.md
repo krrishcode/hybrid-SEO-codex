@@ -10,7 +10,7 @@ deterministic runners, and production-grade audit reporting.
 
 [![CI](https://github.com/krrishcode/hybrid-SEO-codex/actions/workflows/runners-ci.yml/badge.svg)](https://github.com/krrishcode/hybrid-SEO-codex/actions/workflows/runners-ci.yml)
 [![Security](https://github.com/krrishcode/hybrid-SEO-codex/actions/workflows/security.yml/badge.svg)](https://github.com/krrishcode/hybrid-SEO-codex/actions/workflows/security.yml)
-[![Phase 7 RC5](https://img.shields.io/badge/release-Phase_7_RC5-16a34a)](planning/release-manifest.json)
+[![Phase 7 RC6](https://img.shields.io/badge/release-Phase_7_RC6-16a34a)](planning/release-manifest.json)
 [![Developer](https://img.shields.io/badge/developer-krrishcode-0a66c2)](https://github.com/krrishcode)
 [![Codex Skill](https://img.shields.io/badge/Codex-Skill_Suite-blue)](https://github.com/openai/codex)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -26,6 +26,12 @@ release layer. It uses Codex SEO commit `97c59bc` as its execution base and
 selectively ports reviewed capabilities from Claude SEO commit `09d37c7`.
 Phase manifests preserve exact provenance; the project does not claim
 unreviewed synchronization with either upstream `main`.
+
+The eight knowledge-critical domains—content, GEO, technical, schema, local,
+hreflang, programmatic, and e-commerce—are synchronized from the locked Claude
+SEO `2.2.4` snapshot. Hybrid overlays add Codex execution, evidence, caching,
+and reporting without replacing those knowledge rules. Current primary-source
+documentation takes precedence if either upstream contains a stale claim.
 
 It covers technical SEO, on-page analysis, content quality, E-E-A-T, schema markup, image optimization, sitemap architecture, Core Web Vitals, GEO/AEO for AI search, backlinks, local SEO, maps intelligence, Google APIs, semantic clustering, SXO, drift monitoring, e-commerce SEO, hreflang, FLOW prompts, DataForSEO, Firecrawl, and Gemini/nanobanana image workflows.
 
@@ -55,9 +61,10 @@ It covers technical SEO, on-page analysis, content quality, E-E-A-T, schema mark
 ## Status
 
 - Repository visibility: public.
-- Current verified candidate: `hybrid-codex-seo-phase7-rc5`.
+- Current signed candidate: `hybrid-codex-seo-phase7-rc6`.
+- Plugin version: `2.2.4+hybrid.1`.
 - Installer default ref: `main`.
-- Latest validation: 391 tests passing with zero skips, Phase 0-7 verifiers passing, golden benchmark thresholds passing, and Ed25519-signed release integrity passing.
+- Latest local validation: 397 of 398 tests passing with zero skips or code failures; the remaining live `example.com` fetch check is blocked by this sandbox's socket policy. Phase 0-7 verifiers, golden benchmark thresholds, knowledge synchronization, and Ed25519-signed release integrity pass.
 - Runtime credentials stay outside the repo under Codex/local config paths.
 - Discovery topics: `codex`, `codex-cli`, `codex-skills`, `seo`, `ai-seo`, `ai-search`, `technical-seo`, `generative-engine-optimization`, `core-web-vitals`, `schema-markup`, `local-seo`, `ecommerce-seo`, `content-strategy`, `google-search-console`, `dataforseo`, `mcp`, `python`, `automation`, `marketing-automation`, `open-source`.
 
